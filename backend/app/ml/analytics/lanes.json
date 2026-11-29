@@ -1,0 +1,646 @@
+[
+  {
+    "region": "Canada",
+    "shipping_mode": "First Class",
+    "late_rate": 1.0,
+    "avg_predicted_risk": 1.0,
+    "n": 36
+  },
+  {
+    "region": "Canada",
+    "shipping_mode": "Same Day",
+    "late_rate": 0.1667,
+    "avg_predicted_risk": 0.16670000553131104,
+    "n": 6
+  },
+  {
+    "region": "Canada",
+    "shipping_mode": "Second Class",
+    "late_rate": 0.9259,
+    "avg_predicted_risk": 0.7867000102996826,
+    "n": 27
+  },
+  {
+    "region": "Canada",
+    "shipping_mode": "Standard Class",
+    "late_rate": 0.2966,
+    "avg_predicted_risk": 0.2955000102519989,
+    "n": 118
+  },
+  {
+    "region": "Caribbean",
+    "shipping_mode": "First Class",
+    "late_rate": 1.0,
+    "avg_predicted_risk": 1.0,
+    "n": 240
+  },
+  {
+    "region": "Caribbean",
+    "shipping_mode": "Same Day",
+    "late_rate": 0.5811,
+    "avg_predicted_risk": 0.5810999870300293,
+    "n": 74
+  },
+  {
+    "region": "Caribbean",
+    "shipping_mode": "Second Class",
+    "late_rate": 0.851,
+    "avg_predicted_risk": 0.7897999882698059,
+    "n": 349
+  },
+  {
+    "region": "Caribbean",
+    "shipping_mode": "Standard Class",
+    "late_rate": 0.3604,
+    "avg_predicted_risk": 0.36489999294281006,
+    "n": 949
+  },
+  {
+    "region": "Central Africa",
+    "shipping_mode": "First Class",
+    "late_rate": 1.0,
+    "avg_predicted_risk": 1.0,
+    "n": 52
+  },
+  {
+    "region": "Central Africa",
+    "shipping_mode": "Same Day",
+    "late_rate": 0.375,
+    "avg_predicted_risk": 0.375,
+    "n": 16
+  },
+  {
+    "region": "Central Africa",
+    "shipping_mode": "Second Class",
+    "late_rate": 0.9,
+    "avg_predicted_risk": 0.7896000146865845,
+    "n": 60
+  },
+  {
+    "region": "Central Africa",
+    "shipping_mode": "Standard Class",
+    "late_rate": 0.4815,
+    "avg_predicted_risk": 0.42969998717308044,
+    "n": 189
+  },
+  {
+    "region": "Central America",
+    "shipping_mode": "First Class",
+    "late_rate": 1.0,
+    "avg_predicted_risk": 1.0,
+    "n": 819
+  },
+  {
+    "region": "Central America",
+    "shipping_mode": "Same Day",
+    "late_rate": 0.5038,
+    "avg_predicted_risk": 0.5037999749183655,
+    "n": 264
+  },
+  {
+    "region": "Central America",
+    "shipping_mode": "Second Class",
+    "late_rate": 0.7712,
+    "avg_predicted_risk": 0.791100025177002,
+    "n": 1071
+  },
+  {
+    "region": "Central America",
+    "shipping_mode": "Standard Class",
+    "late_rate": 0.3941,
+    "avg_predicted_risk": 0.40790000557899475,
+    "n": 3357
+  },
+  {
+    "region": "Central Asia",
+    "shipping_mode": "First Class",
+    "late_rate": 1.0,
+    "avg_predicted_risk": 1.0,
+    "n": 15
+  },
+  {
+    "region": "Central Asia",
+    "shipping_mode": "Same Day",
+    "late_rate": 0.25,
+    "avg_predicted_risk": 0.25,
+    "n": 12
+  },
+  {
+    "region": "Central Asia",
+    "shipping_mode": "Second Class",
+    "late_rate": 0.85,
+    "avg_predicted_risk": 0.8044999837875366,
+    "n": 20
+  },
+  {
+    "region": "Central Asia",
+    "shipping_mode": "Standard Class",
+    "late_rate": 0.3729,
+    "avg_predicted_risk": 0.4047999978065491,
+    "n": 59
+  },
+  {
+    "region": "East Africa",
+    "shipping_mode": "First Class",
+    "late_rate": 1.0,
+    "avg_predicted_risk": 1.0,
+    "n": 57
+  },
+  {
+    "region": "East Africa",
+    "shipping_mode": "Same Day",
+    "late_rate": 0.4286,
+    "avg_predicted_risk": 0.428600013256073,
+    "n": 21
+  },
+  {
+    "region": "East Africa",
+    "shipping_mode": "Second Class",
+    "late_rate": 0.8088,
+    "avg_predicted_risk": 0.8030999898910522,
+    "n": 68
+  },
+  {
+    "region": "East Africa",
+    "shipping_mode": "Standard Class",
+    "late_rate": 0.401,
+    "avg_predicted_risk": 0.40869998931884766,
+    "n": 192
+  },
+  {
+    "region": "East of USA",
+    "shipping_mode": "First Class",
+    "late_rate": 1.0,
+    "avg_predicted_risk": 1.0,
+    "n": 225
+  },
+  {
+    "region": "East of USA",
+    "shipping_mode": "Same Day",
+    "late_rate": 0.4884,
+    "avg_predicted_risk": 0.48840001225471497,
+    "n": 86
+  },
+  {
+    "region": "East of USA",
+    "shipping_mode": "Second Class",
+    "late_rate": 0.823,
+    "avg_predicted_risk": 0.7949000000953674,
+    "n": 226
+  },
+  {
+    "region": "East of USA",
+    "shipping_mode": "Standard Class",
+    "late_rate": 0.3888,
+    "avg_predicted_risk": 0.4009999930858612,
+    "n": 769
+  },
+  {
+    "region": "Eastern Asia",
+    "shipping_mode": "First Class",
+    "late_rate": 1.0,
+    "avg_predicted_risk": 1.0,
+    "n": 198
+  },
+  {
+    "region": "Eastern Asia",
+    "shipping_mode": "Same Day",
+    "late_rate": 0.5176,
+    "avg_predicted_risk": 0.5175999999046326,
+    "n": 85
+  },
+  {
+    "region": "Eastern Asia",
+    "shipping_mode": "Second Class",
+    "late_rate": 0.832,
+    "avg_predicted_risk": 0.7921000123023987,
+    "n": 250
+  },
+  {
+    "region": "Eastern Asia",
+    "shipping_mode": "Standard Class",
+    "late_rate": 0.4229,
+    "avg_predicted_risk": 0.39879998564720154,
+    "n": 830
+  },
+  {
+    "region": "Eastern Europe",
+    "shipping_mode": "First Class",
+    "late_rate": 1.0,
+    "avg_predicted_risk": 1.0,
+    "n": 129
+  },
+  {
+    "region": "Eastern Europe",
+    "shipping_mode": "Same Day",
+    "late_rate": 0.3243,
+    "avg_predicted_risk": 0.32429999113082886,
+    "n": 37
+  },
+  {
+    "region": "Eastern Europe",
+    "shipping_mode": "Second Class",
+    "late_rate": 0.7834,
+    "avg_predicted_risk": 0.7971000075340271,
+    "n": 157
+  },
+  {
+    "region": "Eastern Europe",
+    "shipping_mode": "Standard Class",
+    "late_rate": 0.4153,
+    "avg_predicted_risk": 0.40070000290870667,
+    "n": 443
+  },
+  {
+    "region": "North Africa",
+    "shipping_mode": "First Class",
+    "late_rate": 1.0,
+    "avg_predicted_risk": 1.0,
+    "n": 94
+  },
+  {
+    "region": "North Africa",
+    "shipping_mode": "Same Day",
+    "late_rate": 0.675,
+    "avg_predicted_risk": 0.675000011920929,
+    "n": 40
+  },
+  {
+    "region": "North Africa",
+    "shipping_mode": "Second Class",
+    "late_rate": 0.8077,
+    "avg_predicted_risk": 0.7942000031471252,
+    "n": 130
+  },
+  {
+    "region": "North Africa",
+    "shipping_mode": "Standard Class",
+    "late_rate": 0.3592,
+    "avg_predicted_risk": 0.3991999924182892,
+    "n": 373
+  },
+  {
+    "region": "Northern Europe",
+    "shipping_mode": "First Class",
+    "late_rate": 1.0,
+    "avg_predicted_risk": 1.0,
+    "n": 262
+  },
+  {
+    "region": "Northern Europe",
+    "shipping_mode": "Same Day",
+    "late_rate": 0.42,
+    "avg_predicted_risk": 0.41999998688697815,
+    "n": 100
+  },
+  {
+    "region": "Northern Europe",
+    "shipping_mode": "Second Class",
+    "late_rate": 0.7817,
+    "avg_predicted_risk": 0.7955999970436096,
+    "n": 371
+  },
+  {
+    "region": "Northern Europe",
+    "shipping_mode": "Standard Class",
+    "late_rate": 0.4046,
+    "avg_predicted_risk": 0.39980000257492065,
+    "n": 1080
+  },
+  {
+    "region": "Oceania",
+    "shipping_mode": "First Class",
+    "late_rate": 1.0,
+    "avg_predicted_risk": 1.0,
+    "n": 244
+  },
+  {
+    "region": "Oceania",
+    "shipping_mode": "Same Day",
+    "late_rate": 0.4701,
+    "avg_predicted_risk": 0.4700999855995178,
+    "n": 117
+  },
+  {
+    "region": "Oceania",
+    "shipping_mode": "Second Class",
+    "late_rate": 0.7958,
+    "avg_predicted_risk": 0.789900004863739,
+    "n": 426
+  },
+  {
+    "region": "Oceania",
+    "shipping_mode": "Standard Class",
+    "late_rate": 0.3883,
+    "avg_predicted_risk": 0.40540000796318054,
+    "n": 1164
+  },
+  {
+    "region": "South America",
+    "shipping_mode": "First Class",
+    "late_rate": 1.0,
+    "avg_predicted_risk": 1.0,
+    "n": 430
+  },
+  {
+    "region": "South America",
+    "shipping_mode": "Same Day",
+    "late_rate": 0.5035,
+    "avg_predicted_risk": 0.5034999847412109,
+    "n": 143
+  },
+  {
+    "region": "South America",
+    "shipping_mode": "Second Class",
+    "late_rate": 0.7523,
+    "avg_predicted_risk": 0.7889000177383423,
+    "n": 541
+  },
+  {
+    "region": "South America",
+    "shipping_mode": "Standard Class",
+    "late_rate": 0.3974,
+    "avg_predicted_risk": 0.4090999960899353,
+    "n": 1769
+  },
+  {
+    "region": "South Asia",
+    "shipping_mode": "First Class",
+    "late_rate": 1.0,
+    "avg_predicted_risk": 1.0,
+    "n": 240
+  },
+  {
+    "region": "South Asia",
+    "shipping_mode": "Same Day",
+    "late_rate": 0.5072,
+    "avg_predicted_risk": 0.5072000026702881,
+    "n": 69
+  },
+  {
+    "region": "South Asia",
+    "shipping_mode": "Second Class",
+    "late_rate": 0.7987,
+    "avg_predicted_risk": 0.7939000129699707,
+    "n": 298
+  },
+  {
+    "region": "South Asia",
+    "shipping_mode": "Standard Class",
+    "late_rate": 0.3984,
+    "avg_predicted_risk": 0.40139999985694885,
+    "n": 866
+  },
+  {
+    "region": "South of  USA",
+    "shipping_mode": "First Class",
+    "late_rate": 1.0,
+    "avg_predicted_risk": 1.0,
+    "n": 117
+  },
+  {
+    "region": "South of  USA",
+    "shipping_mode": "Same Day",
+    "late_rate": 0.3889,
+    "avg_predicted_risk": 0.3889000117778778,
+    "n": 54
+  },
+  {
+    "region": "South of  USA",
+    "shipping_mode": "Second Class",
+    "late_rate": 0.8409,
+    "avg_predicted_risk": 0.7937999963760376,
+    "n": 176
+  },
+  {
+    "region": "South of  USA",
+    "shipping_mode": "Standard Class",
+    "late_rate": 0.3864,
+    "avg_predicted_risk": 0.40209999680519104,
+    "n": 471
+  },
+  {
+    "region": "Southeast Asia",
+    "shipping_mode": "First Class",
+    "late_rate": 1.0,
+    "avg_predicted_risk": 1.0,
+    "n": 292
+  },
+  {
+    "region": "Southeast Asia",
+    "shipping_mode": "Same Day",
+    "late_rate": 0.4388,
+    "avg_predicted_risk": 0.43880000710487366,
+    "n": 98
+  },
+  {
+    "region": "Southeast Asia",
+    "shipping_mode": "Second Class",
+    "late_rate": 0.7915,
+    "avg_predicted_risk": 0.7979999780654907,
+    "n": 355
+  },
+  {
+    "region": "Southeast Asia",
+    "shipping_mode": "Standard Class",
+    "late_rate": 0.4126,
+    "avg_predicted_risk": 0.400299996137619,
+    "n": 1081
+  },
+  {
+    "region": "Southern Africa",
+    "shipping_mode": "First Class",
+    "late_rate": 1.0,
+    "avg_predicted_risk": 1.0,
+    "n": 46
+  },
+  {
+    "region": "Southern Africa",
+    "shipping_mode": "Same Day",
+    "late_rate": 0.6667,
+    "avg_predicted_risk": 0.666700005531311,
+    "n": 12
+  },
+  {
+    "region": "Southern Africa",
+    "shipping_mode": "Second Class",
+    "late_rate": 0.8065,
+    "avg_predicted_risk": 0.7943999767303467,
+    "n": 31
+  },
+  {
+    "region": "Southern Africa",
+    "shipping_mode": "Standard Class",
+    "late_rate": 0.3333,
+    "avg_predicted_risk": 0.40299999713897705,
+    "n": 138
+  },
+  {
+    "region": "Southern Europe",
+    "shipping_mode": "First Class",
+    "late_rate": 1.0,
+    "avg_predicted_risk": 1.0,
+    "n": 276
+  },
+  {
+    "region": "Southern Europe",
+    "shipping_mode": "Same Day",
+    "late_rate": 0.5833,
+    "avg_predicted_risk": 0.583299994468689,
+    "n": 108
+  },
+  {
+    "region": "Southern Europe",
+    "shipping_mode": "Second Class",
+    "late_rate": 0.8031,
+    "avg_predicted_risk": 0.7968000173568726,
+    "n": 325
+  },
+  {
+    "region": "Southern Europe",
+    "shipping_mode": "Standard Class",
+    "late_rate": 0.3588,
+    "avg_predicted_risk": 0.39629998803138733,
+    "n": 1034
+  },
+  {
+    "region": "US Center",
+    "shipping_mode": "First Class",
+    "late_rate": 1.0,
+    "avg_predicted_risk": 1.0,
+    "n": 203
+  },
+  {
+    "region": "US Center",
+    "shipping_mode": "Same Day",
+    "late_rate": 0.4839,
+    "avg_predicted_risk": 0.4839000105857849,
+    "n": 62
+  },
+  {
+    "region": "US Center",
+    "shipping_mode": "Second Class",
+    "late_rate": 0.756,
+    "avg_predicted_risk": 0.7942000031471252,
+    "n": 209
+  },
+  {
+    "region": "US Center",
+    "shipping_mode": "Standard Class",
+    "late_rate": 0.4053,
+    "avg_predicted_risk": 0.39750000834465027,
+    "n": 607
+  },
+  {
+    "region": "West Africa",
+    "shipping_mode": "First Class",
+    "late_rate": 1.0,
+    "avg_predicted_risk": 1.0,
+    "n": 88
+  },
+  {
+    "region": "West Africa",
+    "shipping_mode": "Same Day",
+    "late_rate": 0.3261,
+    "avg_predicted_risk": 0.3260999917984009,
+    "n": 46
+  },
+  {
+    "region": "West Africa",
+    "shipping_mode": "Second Class",
+    "late_rate": 0.7832,
+    "avg_predicted_risk": 0.7964000105857849,
+    "n": 143
+  },
+  {
+    "region": "West Africa",
+    "shipping_mode": "Standard Class",
+    "late_rate": 0.3946,
+    "avg_predicted_risk": 0.39879998564720154,
+    "n": 446
+  },
+  {
+    "region": "West Asia",
+    "shipping_mode": "First Class",
+    "late_rate": 1.0,
+    "avg_predicted_risk": 1.0,
+    "n": 196
+  },
+  {
+    "region": "West Asia",
+    "shipping_mode": "Same Day",
+    "late_rate": 0.3922,
+    "avg_predicted_risk": 0.3921999931335449,
+    "n": 51
+  },
+  {
+    "region": "West Asia",
+    "shipping_mode": "Second Class",
+    "late_rate": 0.7558,
+    "avg_predicted_risk": 0.8015000224113464,
+    "n": 217
+  },
+  {
+    "region": "West Asia",
+    "shipping_mode": "Standard Class",
+    "late_rate": 0.4243,
+    "avg_predicted_risk": 0.40369999408721924,
+    "n": 700
+  },
+  {
+    "region": "West of USA",
+    "shipping_mode": "First Class",
+    "late_rate": 1.0,
+    "avg_predicted_risk": 1.0,
+    "n": 223
+  },
+  {
+    "region": "West of USA",
+    "shipping_mode": "Same Day",
+    "late_rate": 0.5243,
+    "avg_predicted_risk": 0.5242999792098999,
+    "n": 103
+  },
+  {
+    "region": "West of USA",
+    "shipping_mode": "Second Class",
+    "late_rate": 0.8314,
+    "avg_predicted_risk": 0.7886999845504761,
+    "n": 350
+  },
+  {
+    "region": "West of USA",
+    "shipping_mode": "Standard Class",
+    "late_rate": 0.4034,
+    "avg_predicted_risk": 0.39730000495910645,
+    "n": 895
+  },
+  {
+    "region": "Western Europe",
+    "shipping_mode": "First Class",
+    "late_rate": 1.0,
+    "avg_predicted_risk": 1.0,
+    "n": 800
+  },
+  {
+    "region": "Western Europe",
+    "shipping_mode": "Same Day",
+    "late_rate": 0.5358,
+    "avg_predicted_risk": 0.5357999801635742,
+    "n": 265
+  },
+  {
+    "region": "Western Europe",
+    "shipping_mode": "Second Class",
+    "late_rate": 0.8087,
+    "avg_predicted_risk": 0.8073999881744385,
+    "n": 1061
+  },
+  {
+    "region": "Western Europe",
+    "shipping_mode": "Standard Class",
+    "late_rate": 0.4002,
+    "avg_predicted_risk": 0.4052000045776367,
+    "n": 3011
+  }
+]

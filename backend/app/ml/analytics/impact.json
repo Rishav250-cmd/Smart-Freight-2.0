@@ -1,0 +1,7 @@
+{
+  "assumed_penalty_per_breach": 25000.0,
+  "breaches_before": 13278,
+  "breaches_after": 33122,
+  "saved": -496100000.0,
+  "is_simulation": true
+}

@@ -1,0 +1,81 @@
+{
+  "rows_raw": 180519,
+  "delivery_status_distribution": {
+    "Late delivery": 98977,
+    "Advance shipping": 41592,
+    "Shipping on time": 32196,
+    "Shipping canceled": 7754
+  },
+  "rows_dropped_bad_date": 0,
+  "label_agreement_pct": 100.0,
+  "warnings": [],
+  "dropped": {
+    "shipping_canceled": 7754
+  },
+  "flag_totals": {
+    "flag_scheduled_outlier": 0,
+    "flag_real_days_outlier": 0,
+    "flag_quantity_outlier": 0,
+    "flag_discount_rate_outlier": 0
+  },
+  "leakage_removed": [
+    "Days for shipping (real)",
+    "Delivery Status"
+  ],
+  "pii_removed": [
+    "Customer Email",
+    "Customer Password",
+    "Customer Fname",
+    "Customer Lname",
+    "Customer Street",
+    "Customer Zipcode",
+    "Order Customer Id"
+  ],
+  "id_text_removed": [
+    "Customer Id",
+    "Order Id",
+    "Order Item Id",
+    "Category Id",
+    "Department Id",
+    "Product Card Id",
+    "Product Category Id",
+    "Order Item Cardprod Id",
+    "Product Description",
+    "Product Image",
+    "Product Name",
+    "Benefit per order"
+  ],
+  "rows_final": 172765,
+  "target_distribution": {
+    "1": 98977,
+    "0": 73788
+  },
+  "positive_rate": 0.5729,
+  "feature_engineered_path": "C:\\Users\\dell\\Smart-Freight-2.0\\data\\dataco_feature_engineered.parquet",
+  "feature_count": 21,
+  "numeric_features": [
+    "Days for shipment (scheduled)",
+    "Order Item Quantity",
+    "Sales",
+    "Order Item Total",
+    "Order Profit Per Order",
+    "Order Item Discount",
+    "Order Item Discount Rate",
+    "Order Item Product Price",
+    "order_month",
+    "order_dow",
+    "order_hour",
+    "order_quarter",
+    "order_is_weekend"
+  ],
+  "categorical_features": [
+    "Shipping Mode",
+    "Customer Segment",
+    "Market",
+    "Order Region",
+    "Order Country",
+    "Department Name",
+    "Category Name",
+    "Type"
+  ]
+}
