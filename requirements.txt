@@ -7,3 +7,8 @@ cachetools
 python-dotenv
 pytest
 respx
+pandas
+numpy
+requests
+pyarrow
+

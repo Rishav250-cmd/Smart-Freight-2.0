@@ -1,0 +1,87 @@
+{
+  "data": {
+    "rows_raw": 180519,
+    "delivery_status_distribution": {
+      "Late delivery": 98977,
+      "Advance shipping": 41592,
+      "Shipping on time": 32196,
+      "Shipping canceled": 7754
+    },
+    "rows_dropped_bad_date": 0,
+    "label_agreement_pct": 100.0,
+    "warnings": [],
+    "dropped": {
+      "shipping_canceled": 7754
+    },
+    "flag_totals": {
+      "flag_scheduled_outlier": 0,
+      "flag_real_days_outlier": 0,
+      "flag_quantity_outlier": 0,
+      "flag_discount_rate_outlier": 0
+    },
+    "leakage_removed": [
+      "Days for shipping (real)",
+      "Delivery Status"
+    ],
+    "pii_removed": [
+      "Customer Email",
+      "Customer Password",
+      "Customer Fname",
+      "Customer Lname",
+      "Customer Street",
+      "Customer Zipcode",
+      "Order Customer Id"
+    ],
+    "id_text_removed": [
+      "Customer Id",
+      "Order Id",
+      "Order Item Id",
+      "Category Id",
+      "Department Id",
+      "Product Card Id",
+      "Product Category Id",
+      "Order Item Cardprod Id",
+      "Product Description",
+      "Product Image",
+      "Product Name",
+      "Benefit per order"
+    ],
+    "rows_final": 172765,
+    "target_distribution": {
+      "1": 98977,
+      "0": 73788
+    },
+    "positive_rate": 0.5729
+  },
+  "model": {
+    "auc_raw": 0.785751448621579,
+    "auc_calibrated": 0.785276984127283,
+    "accuracy": 0.7254362862848378,
+    "precision": 0.8881608676005422,
+    "recall": 0.5957565041677191,
+    "f1": 0.7131496991503643,
+    "brier_raw": 0.20059403777122498,
+    "brier_calibrated": 0.17383413016796112,
+    "train_rows": 103658,
+    "validation_rows": 17277,
+    "calibration_rows": 17277,
+    "test_rows": 34553,
+    "positive_rate_test": 0.57288802708882,
+    "best_iteration": 10
+  },
+  "analytics": {
+    "threshold": "ok",
+    "calibration": "ok",
+    "lanes": 92,
+    "shap": 15,
+    "impact": "ok"
+  },
+  "scope_note": "DataCo is a global historical dataset. Weather and traffic context are not model features; apply live route context separately.",
+  "split": {
+    "train": 0.6,
+    "early_stopping_validation": 0.1,
+    "calibration": 0.1,
+    "test": 0.2,
+    "random_state": 42
+  }
+}

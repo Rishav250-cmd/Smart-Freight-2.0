@@ -1,0 +1,50 @@
+{
+  "numeric": [
+    "Days for shipment (scheduled)",
+    "Order Item Quantity",
+    "Sales",
+    "Order Item Total",
+    "Order Profit Per Order",
+    "Order Item Discount",
+    "Order Item Discount Rate",
+    "Order Item Product Price",
+    "order_month",
+    "order_dow",
+    "order_hour",
+    "order_quarter",
+    "order_is_weekend"
+  ],
+  "categorical": [
+    "Shipping Mode",
+    "Customer Segment",
+    "Market",
+    "Order Region",
+    "Order Country",
+    "Department Name",
+    "Category Name",
+    "Type"
+  ],
+  "all": [
+    "Days for shipment (scheduled)",
+    "Order Item Quantity",
+    "Sales",
+    "Order Item Total",
+    "Order Profit Per Order",
+    "Order Item Discount",
+    "Order Item Discount Rate",
+    "Order Item Product Price",
+    "order_month",
+    "order_dow",
+    "order_hour",
+    "order_quarter",
+    "order_is_weekend",
+    "Shipping Mode",
+    "Customer Segment",
+    "Market",
+    "Order Region",
+    "Order Country",
+    "Department Name",
+    "Category Name",
+    "Type"
+  ]
+}

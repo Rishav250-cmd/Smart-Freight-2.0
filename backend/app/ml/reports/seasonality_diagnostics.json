@@ -1,0 +1,51 @@
+{
+  "by_month": {
+    "1": 0.568,
+    "2": 0.572,
+    "3": 0.575,
+    "4": 0.567,
+    "5": 0.577,
+    "6": 0.573,
+    "7": 0.567,
+    "8": 0.58,
+    "9": 0.578,
+    "10": 0.568,
+    "11": 0.571,
+    "12": 0.577
+  },
+  "by_mode": {
+    "First Class": 1.0,
+    "Same Day": 0.479,
+    "Second Class": 0.798,
+    "Standard Class": 0.398
+  },
+  "by_region": {
+    "Canada": 0.516,
+    "Caribbean": 0.555,
+    "Central Africa": 0.601,
+    "Central America": 0.571,
+    "Central Asia": 0.565,
+    "East Africa": 0.582,
+    "East of USA": 0.582,
+    "Eastern Asia": 0.567,
+    "Eastern Europe": 0.576,
+    "North Africa": 0.571,
+    "Northern Europe": 0.562,
+    "Oceania": 0.563,
+    "South America": 0.572,
+    "South Asia": 0.584,
+    "South of  USA": 0.585,
+    "Southeast Asia": 0.58,
+    "Southern Africa": 0.561,
+    "Southern Europe": 0.568,
+    "US Center": 0.575,
+    "West Africa": 0.547,
+    "West Asia": 0.578,
+    "West of USA": 0.568,
+    "Western Europe": 0.585
+  },
+  "month_spread": 0.013,
+  "mode_spread": 0.602,
+  "region_spread": 0.085,
+  "advice": "Model captures little seasonality. A larger weather adjustment (0.10-0.15) is defensible."
+}

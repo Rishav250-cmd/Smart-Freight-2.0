@@ -1,0 +1,30 @@
+paths:
+  raw_csv: ../../../data/DataCoSupplyChainDataset.csv
+  model_dir: models
+  analytics_dir: analytics
+  report_dir: reports
+
+model:
+  n_estimators: 500
+  max_depth: 6
+  learning_rate: 0.05
+  subsample: 0.8
+  colsample_bytree: 0.8
+  early_stopping_rounds: 30
+  random_state: 42
+  test_size: 0.20
+  calibration_size: 0.125
+  validation_size: 0.14285714285714285
+
+calibration:
+  method: isotonic
+
+analytics:
+  threshold_start: 0.05
+  threshold_end: 0.95
+  threshold_step: 0.01
+  histogram_bins: 10
+  shap_sample_size: 2000
+  penalty_per_breach_inr: 25000.0
+  upgrade_mode_from: Standard Class
+  upgrade_mode_to: Second Class
