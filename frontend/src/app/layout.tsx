@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { AppNavigation } from "@/components/app-navigation";
+import { Providers } from "@/app/providers";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -22,11 +23,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
       <body className="flex min-h-screen flex-col">
-        <AppNavigation />
-        <main className="flex flex-1 flex-col">{children}</main>
-        <footer className="border-t border-white/8 px-4 py-5 text-center text-xs text-muted-foreground sm:px-6">
-          Weather, traffic and news adjustments are rule-based.
-        </footer>
+        <Providers>
+          <AppNavigation />
+          <main className="flex flex-1 flex-col">{children}</main>
+          <footer className="border-t border-white/8 px-4 py-5 text-center text-xs text-muted-foreground sm:px-6">
+            Weather, traffic and news adjustments are rule-based.
+          </footer>
+        </Providers>
       </body>
     </html>
   );
