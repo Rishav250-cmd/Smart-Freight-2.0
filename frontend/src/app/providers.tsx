@@ -5,6 +5,9 @@ import { APIProvider } from "@vis.gl/react-google-maps";
 import dynamic from "next/dynamic";
 import { useState, type ReactNode } from "react";
 
+import { AssessmentProvider } from "@/components/assessment-provider";
+import { Toaster } from "@/components/ui/sonner";
+
 const BrowserMockProvider = dynamic(
   () => import("@/components/mock-provider").then((module) => module.MockProvider),
   {
@@ -38,14 +41,17 @@ export function Providers({ children }: ProvidersProps) {
   const app = shouldUseMocks ? <BrowserMockProvider>{children}</BrowserMockProvider> : children;
 
   return (
-    <QueryClientProvider client={queryClient}>
-      {googleMapsKey ? (
-        <APIProvider apiKey={googleMapsKey} libraries={["places"]}>
-          {app}
-        </APIProvider>
-      ) : (
-        app
-      )}
-    </QueryClientProvider>
+    <AssessmentProvider>
+      <QueryClientProvider client={queryClient}>
+        {googleMapsKey ? (
+          <APIProvider apiKey={googleMapsKey} libraries={["places"]}>
+            {app}
+          </APIProvider>
+        ) : (
+          app
+        )}
+        <Toaster />
+      </QueryClientProvider>
+    </AssessmentProvider>
   );
 }
