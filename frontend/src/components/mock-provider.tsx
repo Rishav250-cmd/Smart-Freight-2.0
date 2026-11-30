@@ -6,6 +6,22 @@ type MockProviderProps = {
   children: ReactNode;
 };
 
+let workerStartPromise: Promise<void> | null = null;
+
+function startMockWorker() {
+  if (!workerStartPromise) {
+    workerStartPromise = import("@/mocks/browser")
+      .then(({ worker }) => worker.start({ onUnhandledFrame: "bypass" }))
+      .then(() => undefined)
+      .catch((error: unknown) => {
+        workerStartPromise = null;
+        throw error;
+      });
+  }
+
+  return workerStartPromise;
+}
+
 export function MockProvider({ children }: MockProviderProps) {
   const shouldUseMocks = process.env.NEXT_PUBLIC_USE_MOCK === "true";
   const [state, setState] = useState<"loading" | "ready" | "error">(
@@ -16,8 +32,7 @@ export function MockProvider({ children }: MockProviderProps) {
     if (!shouldUseMocks) return;
 
     let isCurrent = true;
-    void import("@/mocks/browser")
-      .then(({ worker }) => worker.start({ onUnhandledFrame: "bypass" }))
+    void startMockWorker()
       .then(() => {
         if (isCurrent) setState("ready");
       })
