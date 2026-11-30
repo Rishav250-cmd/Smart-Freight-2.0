@@ -14,31 +14,34 @@ export type AssessmentRecord = {
 type AssessmentContextValue = {
   assessment: AssessmentRecord | null;
   saveAssessment: (record: AssessmentRecord) => void;
+  clearAssessment: () => void;
+  isLoaded: boolean;
 };
 
 const AssessmentContext = createContext<AssessmentContextValue | null>(null);
 
 export function AssessmentProvider({ children }: { children: ReactNode }) {
   const [assessment, setAssessment] = useState<AssessmentRecord | null>(null);
+  const [isLoaded, setIsLoaded] = useState(false);
 
   useEffect(() => {
-    let restoreTimer: number | undefined;
-    try {
-      const stored = window.sessionStorage.getItem(STORAGE_KEY);
-      if (stored) {
-        const restored = JSON.parse(stored) as AssessmentRecord;
-        restoreTimer = window.setTimeout(() => setAssessment(restored), 0);
+    const restoreTimer = window.setTimeout(() => {
+      try {
+        const stored = window.sessionStorage.getItem(STORAGE_KEY);
+        if (stored) setAssessment(JSON.parse(stored) as AssessmentRecord);
+      } catch {
+        // Storage may be unavailable in private browsing or restricted contexts.
       }
-    } catch {
-      // Storage may be unavailable in private browsing or restricted contexts.
-    }
+      setIsLoaded(true);
+    }, 0);
     return () => {
-      if (restoreTimer !== undefined) window.clearTimeout(restoreTimer);
+      window.clearTimeout(restoreTimer);
     };
   }, []);
 
   const saveAssessment = useCallback((record: AssessmentRecord) => {
     setAssessment(record);
+    setIsLoaded(true);
     try {
       window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(record));
     } catch {
@@ -46,8 +49,18 @@ export function AssessmentProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
+  const clearAssessment = useCallback(() => {
+    setAssessment(null);
+    setIsLoaded(true);
+    try {
+      window.sessionStorage.removeItem(STORAGE_KEY);
+    } catch {
+      // The in-memory assessment is still cleared if storage is unavailable.
+    }
+  }, []);
+
   return (
-    <AssessmentContext.Provider value={{ assessment, saveAssessment }}>
+    <AssessmentContext.Provider value={{ assessment, saveAssessment, clearAssessment, isLoaded }}>
       {children}
     </AssessmentContext.Provider>
   );
