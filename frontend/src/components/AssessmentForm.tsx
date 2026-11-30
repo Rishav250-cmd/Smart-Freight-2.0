@@ -56,6 +56,8 @@ const assessmentSchema = z.object({
   order_value: z.number().min(0, "Order value cannot be negative."),
   department: z.string().trim().min(1, "Enter a department."),
 }).superRefine((values, context) => {
+  if (!values.origin || !values.destination) return;
+
   if (
     values.origin.lat === values.destination.lat &&
     values.origin.lng === values.destination.lng
