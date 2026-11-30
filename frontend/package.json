@@ -6,7 +6,12 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "sync:contracts": "node scripts/sync-contracts.mjs",
+    "gen:types": "openapi-typescript ../contracts/openapi.json -o src/lib/api/schema.d.ts",
+    "predev": "npm run sync:contracts",
+    "prebuild": "npm run sync:contracts",
+    "test": "vitest run"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
@@ -36,6 +41,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
     "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^4.1.12"
   }
 }
