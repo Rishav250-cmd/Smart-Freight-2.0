@@ -1,6 +1,7 @@
 "use client";
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { APIProvider } from "@vis.gl/react-google-maps";
 import dynamic from "next/dynamic";
 import { useState, type ReactNode } from "react";
 
@@ -22,6 +23,7 @@ type ProvidersProps = {
 
 export function Providers({ children }: ProvidersProps) {
   const shouldUseMocks = process.env.NEXT_PUBLIC_USE_MOCK === "true";
+  const googleMapsKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_BROWSER_KEY?.trim();
   const [queryClient] = useState(
     () =>
       new QueryClient({
@@ -33,10 +35,17 @@ export function Providers({ children }: ProvidersProps) {
         },
       }),
   );
+  const app = shouldUseMocks ? <BrowserMockProvider>{children}</BrowserMockProvider> : children;
 
   return (
     <QueryClientProvider client={queryClient}>
-      {shouldUseMocks ? <BrowserMockProvider>{children}</BrowserMockProvider> : children}
+      {googleMapsKey ? (
+        <APIProvider apiKey={googleMapsKey} libraries={["places"]}>
+          {app}
+        </APIProvider>
+      ) : (
+        app
+      )}
     </QueryClientProvider>
   );
 }
