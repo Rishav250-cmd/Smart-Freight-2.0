@@ -1,0 +1,61 @@
+{
+ "frozen_at": "2026-12-01 10:12:45",
+ "qa": "59/59 checks pass",
+ "seed": 42,
+ "versions": {
+  "python": "3.12.3",
+  "numpy": "2.5.4",
+  "pandas": "3.0.6",
+  "scikit-learn": "1.9.1",
+  "xgboost": "3.4.1",
+  "shap": "0.54.1",
+  "optuna": "5.1.0"
+ },
+ "headline": {
+  "roc_auc": 0.9818787691214317,
+  "pr_auc": 0.609018208958225,
+  "logloss": 0.05865660682320595,
+  "brier": 0.01874280907213688,
+  "ece": 0.001133680747800601
+ },
+ "features": [
+  "is_festival",
+  "is_air",
+  "Distance_km"
+ ],
+ "models": {
+  "calibrator.json": "9cc44150cb22763fd0114e7738394a6a06117e559fb7ba9f789497b999a060e8",
+  "context_config.json": "3e0bf52f474d513b689f57cac5b8c38682928e11989d1cdad4c3ea7df529fd71",
+  "dataco_clf.json": "d2f70b31269aa9b94494c2e5ced5b504ddb8949a7e2a2a6ef225ab0e9539153d",
+  "dataco_layer.json": "e7395c7cc0d97af87eab4f9454deece6e173c915fcf7eab5b73204741c944b2d",
+  "dataco_metrics.json": "2579ce4572d89634c981149e60fc08a846031c68655914901aa38e28aba681ed",
+  "delay_xgb.json": "3df055fc42a07c3b134c1f364b412adbbd94e80cde63bd4d30a70e3012f9640d",
+  "engine_tests.json": "c403273b5d98a2edc4ffb56560b0b312b845dc0b29165c329425bc2489c4ae2f",
+  "feature_schema.json": "81b9dfced1f543eff00e1751e024cdf1ae2956baae68ee634d2b474d19465924",
+  "metrics.json": "947ed54aa1748229d7700a78c7b8fba50e661dd227e109c025184943b1740659",
+  "qa_report.json": "ff7cd2b995dd289d487f6d1ea72b42ad3f6545cdbc5efd6cc1fc31bba39a1c81",
+  "test_scores.csv": "50ab32167389f5f36fb0b21e58a6517f794006f274c1c53b580302aafc790294",
+  "transit_mu.json": "10dcf4af83ab4056e650eb776cf555002695500b60c9056d77841bf031bf7342",
+  "transit_sigma.json": "e48d842fcfdc3f548c84fdb194224a327a00e94e4fda05b6c096df751553d61d",
+  "transit_z_quantiles.json": "dab0c495fce5c0777c426ec8ba70f1e66f75da90bb165142b7004a765cb986f9"
+ },
+ "analytics": {
+  "calibration.json": "6a6a43dbdc0fc491e20836a62f1efb46aaf350fdea7f2ca2bf191ebc16f55461",
+  "carrier_reliability.json": "d73a8636394f0006129cf665544d4629479ebd1b894a7759f025b9379b425cf6",
+  "hour_effect.json": "3f8ed1b3ee4da563d62a70f25a063e714047c1985d4c6794a62f3f0597543c27",
+  "impact.json": "96c01d53328ac6fbf9e50d555a355de5217f5cd05d7fbeba770afecc5649ed02",
+  "lanes.json": "081047a552a4ca6042865c2f2fd324cabd82cda70fc3cf384d386258878730ce",
+  "lanes_od.json": "4471fb303242da01f472d919cf5a7491c6bfd10571e5a200da0bd86ad9eb22e3",
+  "lead_time_by_mode.json": "4fbe2bcef18b2e632491e49d4edad171ea4b1b2629a268de70e7ebbd26e41275",
+  "product_lead_times.json": "c99b3e23b2b6444714a4e8d45480742e6584d1b079f90f7a6f174e9b98ae3a0d",
+  "risk_surface.json": "1d4660ee4d54252ac81c3702296929dc2b3b83bc5133afb0bc086416d7f74ebb",
+  "shap.json": "ccb887d5add3597f9f4e7ea9e076d556f0c1eb9020604ea1aabcafe531acb12b",
+  "threshold.json": "21fe138878ceb2b34cc1862c2d98f7ca9d61ee33b9164f6bec6bfccbde6b1ae4"
+ },
+ "data": {
+  "DataCoSupplyChainDataset.csv": "994b3c8d24049cc46bf20e8161fedece9a9b95376cc0dc929921d76cf6b9bc0d",
+  "Delivery_Logistics.csv": "11506298ed8217e85d39780e0d8a95b2bdb9fcb1a9aba41ddf0265919e2600ce",
+  "india_multi_agency_edd_dataset.csv": "c1ec9bfc0b9e81160e63325ab1be1a1011744ace1e1335e1a905e92078ad16f0",
+  "zomato_delivery_operations.csv": "e33e182ebb9c1d7e0f54c83c0cef6ddc5aa98d203e8888d33ab68cca3a079cba"
+ }
+}
