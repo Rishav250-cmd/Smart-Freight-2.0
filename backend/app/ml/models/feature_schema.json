@@ -1,50 +1,105 @@
 {
-  "numeric": [
-    "Days for shipment (scheduled)",
-    "Order Item Quantity",
-    "Sales",
-    "Order Item Total",
-    "Order Profit Per Order",
-    "Order Item Discount",
-    "Order Item Discount Rate",
-    "Order Item Product Price",
-    "order_month",
-    "order_dow",
-    "order_hour",
-    "order_quarter",
-    "order_is_weekend"
+  "features": [
+    "is_festival",
+    "is_air",
+    "Distance_km"
   ],
-  "categorical": [
-    "Shipping Mode",
-    "Customer Segment",
-    "Market",
-    "Order Region",
-    "Order Country",
-    "Department Name",
-    "Category Name",
-    "Type"
+  "all_candidates": [
+    "is_air",
+    "Distance_km",
+    "is_festival",
+    "festival_type",
+    "Weight_kg",
+    "partner",
+    "origin",
+    "dest",
+    "zone"
   ],
-  "all": [
-    "Days for shipment (scheduled)",
-    "Order Item Quantity",
-    "Sales",
-    "Order Item Total",
-    "Order Profit Per Order",
-    "Order Item Discount",
-    "Order Item Discount Rate",
-    "Order Item Product Price",
-    "order_month",
-    "order_dow",
-    "order_hour",
-    "order_quarter",
-    "order_is_weekend",
-    "Shipping Mode",
-    "Customer Segment",
-    "Market",
-    "Order Region",
-    "Order Country",
-    "Department Name",
-    "Category Name",
-    "Type"
+  "labels": {
+    "is_air": "Shipping mode (Air = tighter 3-day promise)",
+    "Distance_km": "Route distance (km)",
+    "is_festival": "Festival peak season",
+    "festival_type": "Festival type",
+    "Weight_kg": "Parcel weight (kg)",
+    "partner": "Delivery partner",
+    "origin": "Origin city",
+    "dest": "Destination city",
+    "zone": "Logistics zone"
+  },
+  "monotone": {
+    "is_festival": 1,
+    "is_air": 1,
+    "Distance_km": 1
+  },
+  "categories": {
+    "festival": [
+      "None",
+      "Diwali Peak",
+      "Durga Puja / Dussehra",
+      "Eid-ul-Fitr",
+      "Holi",
+      "Independence Day Sale",
+      "New Year Carnival"
+    ],
+    "partner": [
+      "Blue Dart",
+      "Delhivery",
+      "Ecom Express",
+      "Ekart",
+      "Shadowfax",
+      "XpressBees"
+    ],
+    "city": [
+      "Ahmedabad",
+      "Bengaluru",
+      "Chennai",
+      "Delhi_NCR",
+      "Guwahati",
+      "Hyderabad",
+      "Kolkata",
+      "Mumbai",
+      "Pune",
+      "Srinagar"
+    ],
+    "zone": [
+      "Zone A (Intra-City)",
+      "Zone B (Within State/Region)",
+      "Zone C (Metro-to-Metro)",
+      "Zone D (Rest of India)",
+      "Zone E (NE / J&K / Special)"
+    ]
+  },
+  "deadline_hours_by_mode": {
+    "Surface": 144.0,
+    "Air": 72.0
+  },
+  "cost_model_intercept_dist_weight": {
+    "Surface": [
+      31.3315,
+      1.2602,
+      10.4763
+    ],
+    "Air": [
+      32.6908,
+      2.6242,
+      10.4835
+    ]
+  },
+  "currency": "INR",
+  "leakage_dropped": [
+    "Transit_Time_Hours",
+    "Actual_Delivery_Days",
+    "Rating_Stars",
+    "Review_Text",
+    "Order_ID",
+    "pincodes"
+  ],
+  "ignored_by_model_no_signal": [
+    "festival_type",
+    "Weight_kg",
+    "partner",
+    "origin",
+    "dest",
+    "zone"
   ]
 }
