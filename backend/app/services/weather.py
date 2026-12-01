@@ -113,6 +113,9 @@ async def _get_weather_point(
         time=_parse_forecast_time(times[selected_index]),
         severity=severity,
         summary=f"Rain {precipitation:.1f} mm, wind {wind_kmh:.0f} km/h",
+        weather_code=weather_code,
+        precipitation_mm=precipitation,
+        wind_gusts_kmh=wind_kmh,
     )
     _weather_cache[cache_key] = point
     return point.model_copy()
