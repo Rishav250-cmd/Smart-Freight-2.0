@@ -4,7 +4,11 @@
     "used_for_learning": 180519,
     "dropped": 0,
     "train_dev": 144415,
-    "test": 36104
+    "test": 36104,
+    "orders_total": 65752,
+    "orders_dev": 52601,
+    "orders_test": 13151,
+    "order_overlap_dev_test": 0
   },
   "checks": {
     "label_equals_real_gt_scheduled": 0.9754984239886106,
@@ -23,76 +27,76 @@
   "selection_trail": [
     {
       "tried": {
-        "mode": 0.53689,
-        "scheduled_days": 0.53689,
-        "hour": 0.68065,
-        "dow": 0.68251,
-        "month": 0.68251,
+        "mode": 0.53691,
+        "scheduled_days": 0.53691,
+        "hour": 0.68111,
+        "dow": 0.68252,
+        "month": 0.68254,
         "is_weekend": 0.68251,
-        "department": 0.68252,
+        "department": 0.68251,
         "category": 0.68252,
-        "product": 0.68251,
+        "product": 0.68249,
         "quantity": 0.68251,
-        "item_total": 0.68252,
-        "discount_rate": 0.68251
+        "item_total": 0.68251,
+        "discount_rate": 0.68249
       },
       "best": "mode",
-      "logloss": 0.53689,
+      "logloss": 0.53691,
       "gain": null
     },
     {
       "tried": {
-        "scheduled_days": 0.53689,
-        "hour": 0.49959,
-        "dow": 0.5368,
-        "month": 0.5369,
-        "is_weekend": 0.53689,
-        "department": 0.53702,
-        "category": 0.53718,
-        "product": 0.53723,
-        "quantity": 0.53696,
-        "item_total": 0.53712,
-        "discount_rate": 0.53706
+        "scheduled_days": 0.53691,
+        "hour": 0.50011,
+        "dow": 0.53749,
+        "month": 0.53756,
+        "is_weekend": 0.5372,
+        "department": 0.537,
+        "category": 0.53711,
+        "product": 0.53712,
+        "quantity": 0.53697,
+        "item_total": 0.53727,
+        "discount_rate": 0.53707
       },
       "best": "hour",
-      "logloss": 0.49959,
-      "gain": 0.0373
+      "logloss": 0.50011,
+      "gain": 0.0368
     },
     {
       "tried": {
-        "scheduled_days": 0.49959,
-        "dow": 0.49954,
-        "month": 0.4995,
-        "is_weekend": 0.49959,
-        "department": 0.49975,
-        "category": 0.49981,
-        "product": 0.49991,
-        "quantity": 0.49961,
-        "item_total": 0.49996,
-        "discount_rate": 0.49979
+        "scheduled_days": 0.50011,
+        "dow": 0.50047,
+        "month": 0.5006,
+        "is_weekend": 0.50037,
+        "department": 0.50016,
+        "category": 0.50027,
+        "product": 0.50014,
+        "quantity": 0.50016,
+        "item_total": 0.50027,
+        "discount_rate": 0.50016
       },
-      "best": "month",
-      "logloss": 0.4995,
-      "gain": 9e-05,
+      "best": "scheduled_days",
+      "logloss": 0.50011,
+      "gain": 0.0,
       "stopped": true
     }
   ],
-  "n_estimators": 205,
+  "n_estimators": 208,
   "test": {
     "xgb_selected": {
-      "auc_vs_physical_late": 0.7790628815425933,
-      "logloss_vs_physical_late": 0.4994324743747711,
-      "auc_vs_official_label": 0.7642364972948269
+      "auc_vs_physical_late": 0.7727738761015515,
+      "logloss_vs_physical_late": 0.5000894665718079,
+      "auc_vs_official_label": 0.7585853571594429
     },
     "table_mode_hour": {
       "auc_vs_physical_late": 0.7746889597060924,
-      "logloss_vs_physical_late": 0.4995270863067479,
-      "auc_vs_official_label": 0.760197836899643
+      "logloss_vs_physical_late": 0.4995270864359675,
+      "auc_vs_official_label": 0.760546442107908
     },
     "baseline_mode_only": {
       "auc_vs_physical_late": 0.7417404336581137,
       "logloss_vs_physical_late": 0.5368500124003046,
-      "auc_vs_official_label": 0.7294166640597208
+      "auc_vs_official_label": 0.7293868719160657
     }
   },
   "interpretation": "real delivery days are ~uniform random within mode in this data; only mode + Same-Day noon cutoff carry signal",
@@ -114,5 +118,5 @@
     }
   },
   "same_day_cutoff_hour": 12,
-  "train_seconds": 177.1
+  "train_seconds": 195.7
 }

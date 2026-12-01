@@ -1,1 +1,1 @@
-[{"feature": "is_festival", "mean_abs_shap": 4.30367}, {"feature": "is_air", "mean_abs_shap": 1.91389}, {"feature": "Distance_km", "mean_abs_shap": 1.30388}]
+[{"feature": "is_festival", "label": "Festival peak season", "mean_abs_shap": 4.3006}, {"feature": "is_air", "label": "Shipping mode (Air = tighter 3-day promise)", "mean_abs_shap": 1.91367}, {"feature": "Distance_km", "label": "Route distance (km)", "mean_abs_shap": 1.26918}]

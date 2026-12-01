@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np, pandas as pd, xgboost as xgb
 from scipy.stats import norm
 from sklearn.metrics import log_loss, roc_auc_score
-from sklearn.model_selection import StratifiedKFold, train_test_split
+from sklearn.model_selection import GroupShuffleSplit, StratifiedGroupKFold, StratifiedKFold
 warnings.filterwarnings("ignore")
 
 EXPECTED_ROWS = 180_519
@@ -19,8 +19,6 @@ SCHED = {"Same Day": 0, "First Class": 1, "Second Class": 2, "Standard Class": 4
 # used ONLY to build the target (real days). Customer*/Order Region/Market/geo excluded (US-centric, not India).
 CANDS = ["mode", "scheduled_days", "hour", "dow", "month", "is_weekend", "department", "category", "product",
          "quantity", "item_total", "discount_rate"]
-ML_DIR = Path(__file__).resolve().parent
-REPO_DIR = ML_DIR.parents[2]
 
 
 def log(*a): print(f"[{time.strftime('%H:%M:%S')}]", *a, flush=True)
@@ -38,7 +36,7 @@ def load(path):
                       "discount_rate": d["Order Item Discount Rate"].astype(float)})
     y_off = d["Late_delivery_risk"].astype(int).values; real = d["Days for shipping (real)"].astype(int).values
     lag_days = ((sd - od).dt.total_seconds() / 86400).values
-    return f, y_off, real, lag_days, n0, d["Delivery Status"].values
+    return f, y_off, real, lag_days, n0, d["Delivery Status"].values, d["Order Id"].values  # rows of one order share outcome -> always split by order
 
 
 def encode(f, cats):
@@ -47,19 +45,20 @@ def encode(f, cats):
     return X[CANDS]
 
 
-def cv_ll(X, y, feats, a, k=3):  # returns per-fold logloss
+def cv_ll(X, y, feats, a, k=3, groups=None):  # returns per-fold logloss; GROUPED by order id (no order spans train/val)
     ls = []
-    for tr, va in StratifiedKFold(k, shuffle=True, random_state=a.seed).split(X, y):
+    cv = StratifiedGroupKFold(k, shuffle=True, random_state=a.seed).split(X, y, groups) if groups is not None else StratifiedKFold(k, shuffle=True, random_state=a.seed).split(X, y)
+    for tr, va in cv:
         m = xgb.XGBClassifier(n_estimators=300, learning_rate=0.15, max_depth=4, tree_method="hist", eval_metric="logloss", n_jobs=a.jobs,
                               early_stopping_rounds=30, random_state=a.seed).fit(X.iloc[tr][feats], y[tr], eval_set=[(X.iloc[va][feats], y[va])], verbose=False)
         ls.append(m.best_score)
     return np.array(ls)
 
 
-def forward_select(X, y, a, min_gain=3e-4):
+def forward_select(X, y, a, groups=None, min_gain=3e-4):
     chosen, best, trail, rem, prev_fl = [], np.inf, [], list(CANDS), None
     while rem:
-        sc = {f: cv_ll(X, y, chosen + [f], a) for f in rem}; f, fl = min(sc.items(), key=lambda kv: kv[1].mean())
+        sc = {f: cv_ll(X, y, chosen + [f], a, groups=groups) for f in rem}; f, fl = min(sc.items(), key=lambda kv: kv[1].mean())
         gain = best - fl.mean() if chosen else np.inf
         wins = int((prev_fl - fl > 0).sum()) if chosen else 3
         trail.append({"tried": {k: round(float(v.mean()), 5) for k, v in sc.items()}, "best": f, "logloss": round(float(fl.mean()), 5), "gain": None if not chosen else round(float(gain), 5)})
@@ -98,13 +97,15 @@ def bh(p):
     return np.clip(q, 0, 1)
 
 
-def effects(f, y, pe):
+def effects(f, y, pe, groups):
     """One-step logistic effect of each group beyond mode/hour: delta=(O-E)/V, se=1/sqrt(V).
     DerSimonian-Laird tau^2 -> empirical-Bayes shrink to 0 effect; BH-FDR across groups of a level."""
     out = []
     for lvl in ("department", "category", "product"):
-        g = pd.DataFrame({"k": f[lvl].values, "y": y, "e": pe, "v": pe * (1 - pe)}).groupby("k").agg(n=("y", "size"), O=("y", "sum"), E=("e", "sum"), V=("v", "sum"))
-        g["delta"] = (g.O - g.E) / g.V.clip(lower=1e-9); g["se"] = 1 / np.sqrt(g.V.clip(lower=1e-9))
+        df = pd.DataFrame({"k": f[lvl].values, "y": y, "e": pe, "v": pe * (1 - pe), "o": groups, "r": y - pe})
+        g = df.groupby("k").agg(n=("y", "size"), O=("y", "sum"), E=("e", "sum"), V=("v", "sum"))
+        rob = (df.groupby(["k", "o"]).r.sum() ** 2).groupby(level=0).sum()          # cluster-robust (by order): items of one order are not independent
+        g["delta"] = (g.O - g.E) / g.V.clip(lower=1e-9); g["se"] = np.sqrt(rob.reindex(g.index)) / g.V.clip(lower=1e-9)
         w = 1 / g.se ** 2; mu = (g.delta * w).sum() / w.sum(); Q = float((w * (g.delta - mu) ** 2).sum())
         tau2 = max((Q - (len(g) - 1)) / float(w.sum() - (w ** 2).sum() / w.sum()), 0.0)
         g["shrink"] = tau2 / (tau2 + g.se ** 2) if tau2 > 0 else 0.0
@@ -114,12 +115,13 @@ def effects(f, y, pe):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--data", default=str(REPO_DIR / "data" / "DataCoSupplyChainDataset.csv"))
-    ap.add_argument("--out", default=str(ML_DIR / "models")); ap.add_argument("--analytics", default=str(ML_DIR / "analytics"))
+    ml_dir = Path(__file__).resolve().parent
+    ap = argparse.ArgumentParser(); ap.add_argument("--data", default=str(ml_dir.parents[2] / "data" / "DataCoSupplyChainDataset.csv"))
+    ap.add_argument("--out", default="models"); ap.add_argument("--analytics", default="analytics")
     ap.add_argument("--jobs", type=int, default=os.cpu_count() or 1); ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--skip-select", action="store_true"); a = ap.parse_args(); t0 = time.time()
     out, an = Path(a.out), Path(a.analytics); out.mkdir(exist_ok=True, parents=True); an.mkdir(exist_ok=True, parents=True)
-    f, y_off, real, lag, n0, status = load(a.data)
+    f, y_off, real, lag, n0, status, oid = load(a.data)
     y = (real > f.scheduled_days.values).astype(int)   # PHYSICAL late: real days > scheduled days (clean target)
     cats = {c: sorted(f[c].unique().tolist()) for c in ("mode", "department", "category", "product")}
     X = encode(f, cats); log(f"rows loaded={n0} used={len(f)} dropped=0 | physical late={y.mean():.4f} official label late={y_off.mean():.4f}")
@@ -131,28 +133,30 @@ def main():
            "scheduled_days_follow_mode_1to1": bool(f.groupby("mode").scheduled_days.nunique().max() == 1)}
     log("checks", chk)
 
-    idx_dev, idx_te = train_test_split(np.arange(len(f)), test_size=0.2, stratify=f["mode"].astype(str) + y.astype(str), random_state=a.seed)
+    strat = pd.factorize(f["mode"].astype(str) + "_" + pd.Series(y).astype(str))[0]
+    idx_dev, idx_te = next(StratifiedGroupKFold(5, shuffle=True, random_state=a.seed).split(X, strat, oid))   # ~80/20, whole orders on one side
+    assert not set(oid[idx_dev]) & set(oid[idx_te]), "order leaked across dev/test"; gd = oid[idx_dev]
     Xd, yd, Xt, yt = X.iloc[idx_dev].reset_index(drop=True), y[idx_dev], X.iloc[idx_te].reset_index(drop=True), y[idx_te]
     yto = y_off[idx_te]
-    feats, trail = (["mode", "hour"], []) if a.skip_select else forward_select(Xd, yd, a)
+    feats, trail = (["mode", "hour"], []) if a.skip_select else forward_select(Xd, yd, a, gd)
     log("selected:", feats)
 
     # tables + effects learned on DEV only
     fd = f.iloc[idx_dev].reset_index(drop=True); rd = real[idx_dev]; T = lead_tables(fd, rd); pe_d = p_exp_rows(fd, rd, T)
     ft = f.iloc[idx_te].reset_index(drop=True); pe_t = p_exp_rows(ft, real[idx_te], T)
     m = xgb.XGBClassifier(n_estimators=2000, learning_rate=0.05, max_depth=4, tree_method="hist", eval_metric="logloss", n_jobs=a.jobs, early_stopping_rounds=50, random_state=a.seed)
-    cut = int(len(Xd) * 0.85); perm = np.random.RandomState(a.seed).permutation(len(Xd))
-    m.fit(Xd.iloc[perm[:cut]][feats], yd[perm[:cut]], eval_set=[(Xd.iloc[perm[cut:]][feats], yd[perm[cut:]])], verbose=False)
+    itr, iva = next(GroupShuffleSplit(1, test_size=0.15, random_state=a.seed).split(Xd, yd, gd))
+    m.fit(Xd.iloc[itr][feats], yd[itr], eval_set=[(Xd.iloc[iva][feats], yd[iva])], verbose=False)
     pt = m.predict_proba(Xt[feats])[:, 1]; m.save_model(out / "dataco_clf.json")
     modeonly = ft["mode"].map(fd.assign(y=yd).groupby("mode").y.mean()).values
     cl = lambda p: np.clip(p, 1e-4, 1 - 1e-4); ev = lambda p: {"auc_vs_physical_late": float(roc_auc_score(yt, p)), "logloss_vs_physical_late": float(log_loss(yt, cl(p))), "auc_vs_official_label": float(roc_auc_score(yto, p))}
-    M = {"rows": {"loaded": n0, "used_for_learning": n0, "dropped": 0, "train_dev": int(len(idx_dev)), "test": int(len(idx_te))}, "checks": chk,
+    M = {"rows": {"loaded": n0, "used_for_learning": n0, "dropped": 0, "train_dev": int(len(idx_dev)), "test": int(len(idx_te)), "orders_total": int(len(set(oid))), "orders_dev": int(len(set(gd))), "orders_test": int(len(set(oid[idx_te]))), "order_overlap_dev_test": 0}, "checks": chk,
          "target": "physical late = Days for shipping (real) > Days for shipment (scheduled); official Late_delivery_risk reported as secondary (canceled orders always labelled 0)",
          "selected_features": feats, "selection_trail": trail, "n_estimators": int(m.best_iteration + 1),
          "test": {"xgb_selected": ev(pt), "table_mode_hour": ev(pe_t), "baseline_mode_only": ev(modeonly)},
          "interpretation": "real delivery days are ~uniform random within mode in this data; only mode + Same-Day noon cutoff carry signal"}
 
-    E = effects(fd, yd, pe_d)
+    E = effects(fd, yd, pe_d, gd)
     E["sig"] = E.q < 0.05
     M["product_effects"] = {l: {"groups": int((E.level == l).sum()), "tau2_between_group_variance": float(E[E.level == l].tau2.iloc[0]),
                                 "significant_after_BH_0.05": int(E[(E.level == l)].sig.sum())} for l in ("department", "category", "product")}
