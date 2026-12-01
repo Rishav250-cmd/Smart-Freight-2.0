@@ -1,0 +1,191 @@
+{
+  "test_rows": 42170,
+  "dev_rows": 168680,
+  "split": "80/20 stratified; dev uses 5-fold cross-fitting",
+  "delay_rate_test": 0.034882617974863646,
+  "classifier_raw": {
+    "roc_auc": 0.9818609132399757,
+    "pr_auc": 0.6083456158332289,
+    "logloss": 0.0586584135890007,
+    "brier": 0.01874280348420143,
+    "ece": 0.0010765567880400954
+  },
+  "classifier_calibrated": {
+    "roc_auc": 0.9818609132399757,
+    "pr_auc": 0.6083456158332289,
+    "logloss": 0.0586584135890007,
+    "brier": 0.01874280348420143,
+    "ece": 0.0010765567880400954
+  },
+  "transit_distribution_model": {
+    "roc_auc": 0.9821035795129334,
+    "pr_auc": 0.6098892911335266,
+    "logloss": 0.05967121015401168,
+    "brier": 0.018913183718350615,
+    "ece": 0.004626967465910084
+  },
+  "bootstrap_95ci": {
+    "roc_auc": [
+      0.9804109443341874,
+      0.9832586813439455
+    ],
+    "pr_auc": [
+      0.5836564778637285,
+      0.6354386615294332
+    ]
+  },
+  "ablation_on_test": {
+    "baseline: shipping mode only": {
+      "roc_auc": 0.7860193258765011,
+      "pr_auc": 0.09688619099274147,
+      "logloss": 0.12685881555080414,
+      "brier": 0.031681619584560394,
+      "ece": 0.00028108228994049717
+    },
+    "mode + distance": {
+      "roc_auc": 0.8982648543019369,
+      "pr_auc": 0.17805361637012163,
+      "logloss": 0.10857019573450089,
+      "brier": 0.030201567336916924,
+      "ece": 0.003910286956508964
+    },
+    "mode + distance + festival": {
+      "roc_auc": 0.9818609132399757,
+      "pr_auc": 0.6083456158332289,
+      "logloss": 0.0586584135890007,
+      "brier": 0.01874280348420143,
+      "ece": 0.0010765567880400954
+    },
+    "selected": {
+      "roc_auc": 0.9818609132399757,
+      "pr_auc": 0.6083456158332289,
+      "logloss": 0.0586584135890007,
+      "brier": 0.01874280348420143,
+      "ece": 0.0010765567880400954
+    }
+  },
+  "status_thresholds": {
+    "caution": 0.15000000000000002,
+    "critical": 0.33,
+    "rule": "critical=argmax F1 on OOF; caution=highest threshold with OOF recall>=0.90 (<= critical/2)",
+    "test_precision_at_critical": 0.5642361111111112,
+    "test_recall_at_critical": 0.6628144119646499,
+    "test_share_flagged_caution": 0.07265828788238084,
+    "test_recall_at_caution": 0.8898708361658736
+  },
+  "expected_delay_hours_when_late": {
+    "mae_model": 6.782824342325841,
+    "mae_naive_mode_mean": 6.615529723622084,
+    "coverage": 1.0,
+    "n_late": 1471,
+    "note": "returned only when model P(late) >= 1%"
+  },
+  "params": {
+    "max_depth": 4,
+    "min_child_weight": 5.0,
+    "subsample": 0.9,
+    "colsample_bytree": 1.0,
+    "reg_lambda": 1.0,
+    "gamma": 0.0,
+    "max_bin": 256,
+    "learning_rate": 0.03
+  },
+  "features": [
+    "is_festival",
+    "is_air",
+    "Distance_km"
+  ],
+  "calibration": {
+    "chosen": "none",
+    "cv_logloss": {
+      "none": 0.05772844074640657,
+      "platt": 0.057717542441121095,
+      "isotonic": 0.05777325333033937
+    }
+  },
+  "n_estimators": {
+    "classifier": 1051,
+    "transit_mu_best_iter_mean": 293
+  },
+  "selection_trail": [
+    {
+      "tried": {
+        "is_air": 0.12604,
+        "Distance_km": 0.13817,
+        "is_festival": 0.10816,
+        "Weight_kg": 0.15136,
+        "partner": 0.15136,
+        "origin": 0.15136,
+        "dest": 0.15133,
+        "zone": 0.15136
+      },
+      "best": "is_festival",
+      "logloss": 0.10816,
+      "gain": null,
+      "fold_losses": [
+        0.10830794438402769,
+        0.10826869633290474,
+        0.10791523729561119
+      ]
+    },
+    {
+      "tried": {
+        "is_air": 0.07979,
+        "Distance_km": 0.09388,
+        "festival_type": 0.10816,
+        "Weight_kg": 0.10842,
+        "partner": 0.10817,
+        "origin": 0.10821,
+        "dest": 0.10816,
+        "zone": 0.10818
+      },
+      "best": "is_air",
+      "logloss": 0.07979,
+      "gain": 0.02838,
+      "fold_losses": [
+        0.08052944520570109,
+        0.07793105390499297,
+        0.08089715826422095
+      ]
+    },
+    {
+      "tried": {
+        "Distance_km": 0.05828,
+        "festival_type": 0.07981,
+        "Weight_kg": 0.07999,
+        "partner": 0.07982,
+        "origin": 0.07985,
+        "dest": 0.07983,
+        "zone": 0.07982
+      },
+      "best": "Distance_km",
+      "logloss": 0.05828,
+      "gain": 0.0215,
+      "fold_losses": [
+        0.0572860702931768,
+        0.05798184415495759,
+        0.05958014267891812
+      ]
+    },
+    {
+      "tried": {
+        "festival_type": 0.05847,
+        "Weight_kg": 0.05878,
+        "partner": 0.0585,
+        "origin": 0.05853,
+        "dest": 0.05856,
+        "zone": 0.05848
+      },
+      "best": "festival_type",
+      "logloss": 0.05847,
+      "gain": -0.00019,
+      "fold_losses": [
+        0.05741811720462813,
+        0.05829779311791335,
+        0.05970545053534234
+      ],
+      "stopped": true
+    }
+  ],
+  "train_seconds": 941.1
+}
