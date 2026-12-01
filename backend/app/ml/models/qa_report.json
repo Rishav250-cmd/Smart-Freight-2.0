@@ -1,0 +1,303 @@
+{
+ "n_checks": 59,
+ "n_fail": 0,
+ "canary_auc_with_leak": 0.9999429036308747,
+ "canary_auc_shuffled": 0.5101138705518868,
+ "results": [
+  {
+   "check": "test rows match metrics",
+   "pass": true,
+   "detail": "42170 vs 42170"
+  },
+  {
+   "check": "base rate matches",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "AUC recomputed",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "PR-AUC recomputed",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "logloss recomputed",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "Brier recomputed",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "probabilities in [0,1]",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "calibration: ECE <= 0.01",
+   "pass": true,
+   "detail": "0.001133680747800601"
+  },
+  {
+   "check": "threshold.json @0.01 precision/recall/flagged",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "threshold.json @0.10 precision/recall/flagged",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "threshold.json @0.25 precision/recall/flagged",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "threshold.json @0.50 precision/recall/flagged",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "threshold.json @0.75 precision/recall/flagged",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "threshold.json @0.95 precision/recall/flagged",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "threshold.json histogram counts == n",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "threshold arrays same length",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "status thresholds ordered",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "calibration.json bins",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "calibration.json Brier",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "lanes.json covers all test rows",
+   "pass": true,
+   "detail": "42170"
+  },
+  {
+   "check": "lanes.json weighted late rate == base rate",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "lanes_od.json covers all test rows",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "risk_surface.json covers all test rows",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "shap.json sorted desc, features in schema",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "impact: avoided = before - after",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "impact: saved = avoided x penalty (+-rounding)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "impact: net = saved - extra cost",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "impact: flagged = upgraded + not-upgradable",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "impact: labelled simulation",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "carrier layer labelled simulated",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "DataCo: no rows dropped",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "DataCo: no order shared between dev and test",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "DataCo lead tables sum to 1",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "product table has 11 + 50 + 118 groups",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "product table n sums to 180,519 per level",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "hour_effect has 24 hours in [0,1]",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no NaN/Inf in any JSON",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "artifact exists: delay_xgb.json",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "artifact exists: transit_mu.json",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "artifact exists: transit_sigma.json",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "artifact exists: calibrator.json",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "artifact exists: feature_schema.json",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "artifact exists: context_config.json",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "artifact exists: test_scores.csv",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "artifact exists: transit_z_quantiles.json",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "artifact exists: dataco_layer.json",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "booster features == schema features",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "calibrator monotone",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "context_config has status_thresholds + weather + traffic",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "weather multipliers ordered clear<=fog<=rain<=storm",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "schema lists dropped leakage columns",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "contract keys preserved: impact.json",
+   "pass": true,
+   "detail": "missing []"
+  },
+  {
+   "check": "contract keys preserved: lanes.json",
+   "pass": true,
+   "detail": "missing []"
+  },
+  {
+   "check": "contract keys preserved: threshold.json",
+   "pass": true,
+   "detail": "missing []"
+  },
+  {
+   "check": "contract keys preserved: shap.json",
+   "pass": true,
+   "detail": "missing []"
+  },
+  {
+   "check": "contract keys preserved: calibration.json",
+   "pass": true,
+   "detail": "missing []"
+  },
+  {
+   "check": "canary: adding Transit_Time_Hours would give ~perfect AUC (proves why it is banned)",
+   "pass": true,
+   "detail": "AUC 0.9999"
+  },
+  {
+   "check": "canary: shuffled-label model ~ chance (no pipeline leak)",
+   "pass": true,
+   "detail": "AUC 0.5101"
+  },
+  {
+   "check": "India: all rows used (none dropped)",
+   "pass": true,
+   "detail": "210850 vs 210850"
+  }
+ ]
+}
