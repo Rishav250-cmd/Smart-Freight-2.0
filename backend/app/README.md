@@ -3,7 +3,9 @@
 FastAPI service for shipment delay-risk workflows. With `USE_MOCK=true`,
 `POST /assess` returns its contract example. With `USE_MOCK=false`, it uses the
 Google Routes API with OSRM fallback, Open-Meteo route weather, and a clearly
-marked deterministic model STUB that will be replaced by the XGBoost model.
+marked deterministic model STUB. The India EDD model is available under
+`app/ml/`, but is not wired to `/assess`: that API uses different shipping-mode
+values and does not provide the model's parcel weight.
 What-if, recommendation, history, tracking, and analytics still use contract
 fixtures in mock mode.
 

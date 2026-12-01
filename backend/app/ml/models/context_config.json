@@ -1,0 +1,87 @@
+{
+  "version": "2026-11-30",
+  "method": "final_odds = base_odds x weather_mult x traffic_mult x news_mult (capped); contributions shown separately",
+  "weather": {
+    "source": "Delivery_Logistics.csv (n=25000): delay rate clear=0.174, foggy=0.303, rainy=0.374, stormy=0.414; hot/cold ~ clear so no temperature effect applied",
+    "wmo_to_class": {
+      "0": "clear",
+      "1": "clear",
+      "2": "cloudy",
+      "3": "cloudy",
+      "45": "fog",
+      "48": "fog",
+      "51": "drizzle",
+      "53": "drizzle",
+      "55": "drizzle",
+      "56": "drizzle",
+      "57": "drizzle",
+      "61": "rain",
+      "63": "rain",
+      "65": "rain",
+      "66": "rain",
+      "67": "rain",
+      "80": "rain",
+      "81": "rain",
+      "82": "rain",
+      "71": "storm",
+      "73": "storm",
+      "75": "storm",
+      "77": "storm",
+      "85": "storm",
+      "86": "storm",
+      "95": "storm",
+      "96": "storm",
+      "99": "storm"
+    },
+    "class_odds_multiplier": {
+      "clear": 1.0,
+      "cloudy": 1.0,
+      "fog": 2.06,
+      "rain": 2.824,
+      "storm": 3.352,
+      "drizzle": 1.912
+    },
+    "rain_heavy_mm_per_h": 10.0,
+    "gust_storm_kmh": 60.0,
+    "route_aggregation": {
+      "worst_point_weight": 0.6,
+      "mean_weight": 0.4
+    },
+    "damping_on_log_odds": 0.5,
+    "damping_note": "ASSUMPTION: courier last-mile data over-states freight sensitivity; halve the log-odds effect. Tune on real data.",
+    "zomato_time_cross_check_min": {
+      "Cloudy": 28.92,
+      "Fog": 28.91,
+      "Sandstorms": 25.88,
+      "Stormy": 25.87,
+      "Sunny": 21.86,
+      "Windy": 26.12
+    }
+  },
+  "traffic": {
+    "source": "zomato_delivery_operations.csv (n=45584): mean minutes Low=21.3 Medium=26.7 High=27.2 Jam=31.2",
+    "speed_category_slowdown": {
+      "NORMAL": 1.0,
+      "SLOW": 1.268,
+      "TRAFFIC_JAM": 1.466
+    },
+    "exposure_share": 0.35,
+    "exposure_note": "ASSUMPTION: share of end-to-end transit exposed to road congestion (rest is hub dwell / line-haul).",
+    "ratio_input": "Routes API duration / staticDuration (traffic ratio) OR speedReadingIntervals share-weighted slowdown",
+    "ratio_cap": 2.5
+  },
+  "news": {
+    "severity_odds_multiplier": {
+      "none": 1.0,
+      "low": 1.1,
+      "medium": 1.25,
+      "high": 1.5
+    },
+    "source": "EXPERT PRIOR, not learned from data. Labelled as such in UI."
+  },
+  "max_total_multiplier": 4.0,
+  "status_thresholds": {
+    "caution": 0.15000000000000002,
+    "critical": 0.33
+  }
+}
