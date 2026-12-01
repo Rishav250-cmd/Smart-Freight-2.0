@@ -62,6 +62,7 @@ def build(data_dir: Path, out: Path) -> dict:
 
 
 if __name__ == "__main__":
-    d = Path(sys.argv[1] if len(sys.argv) > 1 else "../data")
-    c = build(d, Path(sys.argv[2] if len(sys.argv) > 2 else "models/context_config.json"))
+    ml_dir = Path(__file__).resolve().parent
+    d = Path(sys.argv[1] if len(sys.argv) > 1 else ml_dir.parents[2] / "data")
+    c = build(d, Path(sys.argv[2] if len(sys.argv) > 2 else ml_dir / "models" / "context_config.json"))
     print(json.dumps({"weather": c["weather"]["class_odds_multiplier"], "traffic": c["traffic"]["speed_category_slowdown"]}, indent=1))

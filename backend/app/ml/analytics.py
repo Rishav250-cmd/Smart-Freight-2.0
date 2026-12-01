@@ -26,18 +26,18 @@ def build_all(model_dir: Path, out: Path, raw_cols_path: Path, full_raw=None):
         f = p >= t; tp = (f & (y == 1)).sum(); pr = tp / max(f.sum(), 1); rc = tp / y.sum()
         P.append(pr); R.append(rc); F.append(2 * pr * rc / (pr + rc + 1e-12)); N.append(int(f.sum()))
     bins = np.linspace(0, 1, 11); W("threshold.json", {"thresholds": r(th, 2), "precision": r(P), "recall": r(R), "f1": r(F), "flagged": N,
-        "score_histogram": {"bins": r((bins[:-1] + bins[1:]) / 2, 2), "late": np.histogram(p[y == 1], bins)[0].tolist(), "on_time": np.histogram(p[y == 0], bins)[0].tolist()},
-        })
+        "score_histogram": {"bins": r(bins, 2), "late": np.histogram(p[y == 1], bins)[0].tolist(), "on_time": np.histogram(p[y == 0], bins)[0].tolist()},
+        "status_thresholds": eng.thr, "n": int(len(y)), "base_rate": float(y.mean())})
 
     # 2. calibration (quantile bins: positives are rare, uniform bins would be empty)
     q = pd.qcut(p, 10, duplicates="drop", labels=False); g = pd.DataFrame({"y": y, "p": p, "q": q}).groupby("q").agg(y=("y", "mean"), p=("p", "mean"), n=("y", "size"))
-    W("calibration.json", {"bin_mean_predicted": r(g.p), "bin_fraction_positive": r(g.y),
-                           "brier": float(np.mean((p - y) ** 2))})
+    W("calibration.json", {"bin_mean_predicted": r(g.p), "bin_fraction_positive": r(g.y), "bin_counts": g.n.tolist(),
+                           "brier": float(np.mean((p - y) ** 2)), "method": eng.cal["method"]})
 
     # 3. global SHAP top 15
     X = FE.build(ts)[eng.feats]; s = X.sample(min(5000, len(X)), random_state=0)
     sv = np.abs(np.asarray(eng.expl.shap_values(s))).mean(0)
-    W("shap.json", [{"feature": f, "mean_abs_shap": round(float(v), 5)} for f, v in sorted(zip(eng.feats, sv), key=lambda t: -t[1])[:15]])
+    W("shap.json", [{"feature": f, "label": eng.schema["labels"][f], "mean_abs_shap": round(float(v), 5)} for f, v in sorted(zip(eng.feats, sv), key=lambda t: -t[1])[:15]])
 
     # 4. lanes heatmap (contract shape: region x shipping mode) + OD lanes with coordinates for the map
     ts["risk"] = p
@@ -61,23 +61,19 @@ def build_all(model_dir: Path, out: Path, raw_cols_path: Path, full_raw=None):
     sweep = [{"penalty_per_breach_inr": pen, "penalty_saved_inr": round(saved_n * pen), "net_saving_inr": round(saved_n * pen - extra)} for pen in (500, 1000, 1500, 2500, 5000, 10000)]
     air = flag & ~up; Xa = X[air]; da = ts.deadline_hours.values[air]
     ext = float(p[air].sum() - eng.p_late(Xa, da + 24).sum()) if air.any() else 0.0   # lever 2: promise +24h on flagged Air
-    impact_detail = {"lever_extend_deadline_24h_for_air": {"n": int(air.sum()), "breaches_avoided": round(ext, 1), "saved_inr_at_assumed_penalty": round(ext * PENALTY_INR),
+    W("impact.json", {"lever_extend_deadline_24h_for_air": {"n": int(air.sum()), "breaches_avoided": round(ext, 1), "saved_inr_at_assumed_penalty": round(ext * PENALTY_INR),
         "note": "cost = customer-promise change only; no freight cost"},"is_simulation": True, "assumed_penalty_per_breach": PENALTY_INR, "flag_threshold": eng.thr["critical"],
         "n_test": int(len(y)), "n_flagged": int(flag.sum()), "n_upgraded": int(up.sum()), "n_flagged_not_upgradable_air": int((flag & ~up).sum()),
         "breaches_before": round(float(before_exp.sum()), 1), "breaches_before_actual": int(y[up].sum()), "breaches_after": round(float(after.sum()), 1),
         "breaches_avoided": round(saved_n, 1), "saved": round(saved_n * PENALTY_INR), "extra_shipping_cost_inr": round(extra),
         "net_saving_inr": round(saved_n * PENALTY_INR - extra), "penalty_sweep": sweep,
-        "method": "Re-scored with transit-time model: mode=Air, deadline fixed to the promised Surface SLA (mode upgrade does not shorten the customer's deadline). Extra cost from per-mode linear cost model fitted on data."}
-    W("impact_detail.json", impact_detail)
-    W("impact.json", {"assumed_penalty_per_breach": PENALTY_INR,
-        "breaches_before": int(round(before_exp.sum())), "breaches_after": int(round(after.sum())),
-        "saved": round(saved_n * PENALTY_INR), "is_simulation": True})
+        "method": "Re-scored with transit-time model: mode=Air, deadline fixed to the promised Surface SLA (mode upgrade does not shorten the customer's deadline). Extra cost from per-mode linear cost model fitted on data."})
     print("analytics written:", sorted(f.name for f in out.glob("*.json")))
 
 
 if __name__ == "__main__":
     import sys
     ml_dir = Path(__file__).resolve().parent
-    m = Path(sys.argv[1]) if len(sys.argv) > 1 else ml_dir / "models"
-    o = Path(sys.argv[2]) if len(sys.argv) > 2 else ml_dir / "analytics"
+    m = Path(sys.argv[1] if len(sys.argv) > 1 else ml_dir / "models")
+    o = Path(sys.argv[2] if len(sys.argv) > 2 else ml_dir / "analytics")
     build_all(m, o, m / "test_scores.csv")
