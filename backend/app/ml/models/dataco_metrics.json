@@ -1,0 +1,118 @@
+{
+  "rows": {
+    "loaded": 180519,
+    "used_for_learning": 180519,
+    "dropped": 0,
+    "train_dev": 144415,
+    "test": 36104
+  },
+  "checks": {
+    "label_equals_real_gt_scheduled": 0.9754984239886106,
+    "all_label_mismatches_are_canceled_orders": true,
+    "canceled_rows": 7754,
+    "canceled_rows_official_label_late_rate": 0.0,
+    "canceled_rows_physically_late_rate": 0.5704152695383028,
+    "shipping_date_minus_order_date_equals_real_days": 0.9742021615453221,
+    "scheduled_days_follow_mode_1to1": true
+  },
+  "target": "physical late = Days for shipping (real) > Days for shipment (scheduled); official Late_delivery_risk reported as secondary (canceled orders always labelled 0)",
+  "selected_features": [
+    "mode",
+    "hour"
+  ],
+  "selection_trail": [
+    {
+      "tried": {
+        "mode": 0.53689,
+        "scheduled_days": 0.53689,
+        "hour": 0.68065,
+        "dow": 0.68251,
+        "month": 0.68251,
+        "is_weekend": 0.68251,
+        "department": 0.68252,
+        "category": 0.68252,
+        "product": 0.68251,
+        "quantity": 0.68251,
+        "item_total": 0.68252,
+        "discount_rate": 0.68251
+      },
+      "best": "mode",
+      "logloss": 0.53689,
+      "gain": null
+    },
+    {
+      "tried": {
+        "scheduled_days": 0.53689,
+        "hour": 0.49959,
+        "dow": 0.5368,
+        "month": 0.5369,
+        "is_weekend": 0.53689,
+        "department": 0.53702,
+        "category": 0.53718,
+        "product": 0.53723,
+        "quantity": 0.53696,
+        "item_total": 0.53712,
+        "discount_rate": 0.53706
+      },
+      "best": "hour",
+      "logloss": 0.49959,
+      "gain": 0.0373
+    },
+    {
+      "tried": {
+        "scheduled_days": 0.49959,
+        "dow": 0.49954,
+        "month": 0.4995,
+        "is_weekend": 0.49959,
+        "department": 0.49975,
+        "category": 0.49981,
+        "product": 0.49991,
+        "quantity": 0.49961,
+        "item_total": 0.49996,
+        "discount_rate": 0.49979
+      },
+      "best": "month",
+      "logloss": 0.4995,
+      "gain": 9e-05,
+      "stopped": true
+    }
+  ],
+  "n_estimators": 205,
+  "test": {
+    "xgb_selected": {
+      "auc_vs_physical_late": 0.7790628815425933,
+      "logloss_vs_physical_late": 0.4994324743747711,
+      "auc_vs_official_label": 0.7642364972948269
+    },
+    "table_mode_hour": {
+      "auc_vs_physical_late": 0.7746889597060924,
+      "logloss_vs_physical_late": 0.4995270863067479,
+      "auc_vs_official_label": 0.760197836899643
+    },
+    "baseline_mode_only": {
+      "auc_vs_physical_late": 0.7417404336581137,
+      "logloss_vs_physical_late": 0.5368500124003046,
+      "auc_vs_official_label": 0.7294166640597208
+    }
+  },
+  "interpretation": "real delivery days are ~uniform random within mode in this data; only mode + Same-Day noon cutoff carry signal",
+  "product_effects": {
+    "department": {
+      "groups": 11,
+      "tau2_between_group_variance": 0.0,
+      "significant_after_BH_0.05": 0
+    },
+    "category": {
+      "groups": 50,
+      "tau2_between_group_variance": 0.0,
+      "significant_after_BH_0.05": 0
+    },
+    "product": {
+      "groups": 118,
+      "tau2_between_group_variance": 0.0,
+      "significant_after_BH_0.05": 0
+    }
+  },
+  "same_day_cutoff_hour": 12,
+  "train_seconds": 177.1
+}
