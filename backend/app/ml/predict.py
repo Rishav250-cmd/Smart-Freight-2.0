@@ -8,7 +8,7 @@ import numpy as np, pandas as pd, shap, xgboost as xgb
 from . import features as FE
 from .dataco import LeadTime
 
-ODDS = lambda p: p / (1 - p)
+ODDS = lambda p: cl(p) / (1 - cl(p))
 PROB = lambda o: o / (1 + o)
 cl = lambda p, lo=1e-5, hi=1 - 1e-5: np.clip(p, lo, hi)
 
@@ -84,7 +84,7 @@ class Engine:
     # ---------- public API ----------
     def assess(self, rec, weather_points=None, traffic=None, news=None, scheduled_days=None, with_shap=True, product=None) -> dict:
         """product: {department, category, product} -> DataCo-learned odds multiplier (1.0 unless statistically significant)."""
-        X = self.X(rec); deadline = float(scheduled_days) * 24 if scheduled_days else float(FE.sla_hours([rec["Shipment_Mode"]])[0])
+        X = self.X(rec); deadline = float(scheduled_days) * 24 if scheduled_days is not None else float(FE.sla_hours([rec["Shipment_Mode"]])[0])
         default_deadline = deadline == float(FE.sla_hours([rec["Shipment_Mode"]])[0])
         p0 = float(self.p_base(X)[0]) if default_deadline else float(self.p_late(X, deadline)[0])
         wm, wclasses = self.weather_multiplier(weather_points)

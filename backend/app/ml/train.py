@@ -14,6 +14,9 @@ from sklearn.model_selection import StratifiedKFold, train_test_split
 from . import features as FE
 from . import build_context_config as BCC
 
+ML_DIR = Path(__file__).resolve().parent
+REPO_DIR = ML_DIR.parents[2]
+
 warnings.filterwarnings("ignore"); optuna.logging.set_verbosity(optuna.logging.WARNING)
 CORE_TARGETS = ["Is_Delayed_SLA", "Transit_Time_Hours"]
 
@@ -131,9 +134,9 @@ def sigma(sg, X): return np.maximum(sg.predict(X), 0.5)
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--data", default="../data/india_multi_agency_edd_dataset.csv")
+    ap.add_argument("--data", default=str(REPO_DIR / "data" / "india_multi_agency_edd_dataset.csv"))
     ap.add_argument("--aux", default=None, help="dir with Delivery_Logistics.csv + zomato csv (default: dir of --data)")
-    ap.add_argument("--out", default="models"); ap.add_argument("--analytics", default="analytics")
+    ap.add_argument("--out", default=str(ML_DIR / "models")); ap.add_argument("--analytics", default=str(ML_DIR / "analytics"))
     ap.add_argument("--trials", type=int, default=30); ap.add_argument("--timeout", type=int, default=600)
     ap.add_argument("--min-gain", type=float, default=3e-4, help="min CV logloss gain to keep a feature")
     ap.add_argument("--skip-select", action="store_true", help="use is_air, Distance_km, is_festival")
@@ -254,7 +257,8 @@ def main():
     log(json.dumps({k: M[k] for k in ("classifier_calibrated", "transit_distribution_model", "status_thresholds", "expected_delay_hours_when_late")}, indent=1))
     log("ablation:", {k: round(v["roc_auc"], 4) for k, v in ablate.items()})
     if not a.no_analytics:
-        import analytics; analytics.build_all(out, Path(a.analytics), raw_cols_path=out / "test_scores.csv", full_raw=raw)
+        from . import analytics
+        analytics.build_all(out, Path(a.analytics), raw_cols_path=out / "test_scores.csv", full_raw=raw)
     log(f"done in {time.time() - t0:.0f}s")
 
 

@@ -1,4 +1,5 @@
 import type { components, paths } from "@/lib/api/schema";
+import { analyticsSchemas } from "@/lib/api/analyticsSchemas";
 
 export type AssessRequest = components["schemas"]["AssessRequest"];
 export type AssessResponse = components["schemas"]["AssessResponse"];
@@ -24,7 +25,15 @@ type JsonResponse<Operation> = Operation extends {
   : never;
 
 export type AnalyticsName = RouteName<AnalyticsRoute>;
-export type AnalyticsResponse<Name extends AnalyticsName> = JsonResponse<AnalyticsOperation<Name>>;
+type ContractAnalyticsResponse<Name extends AnalyticsName> = JsonResponse<AnalyticsOperation<Name>>;
+export type AnalyticsResponse<Name extends AnalyticsName> = Name extends "impact"
+  ? Omit<ContractAnalyticsResponse<Name>, "is_simulation"> & { is_simulation?: boolean }
+  : ContractAnalyticsResponse<Name>;
+export type DataSource = "real" | "mock";
+export type AnalyticsResult<Name extends AnalyticsName> = {
+  data: AnalyticsResponse<Name>;
+  source: DataSource;
+};
 
 const REQUEST_TIMEOUT_MS = 15_000;
 
@@ -41,10 +50,11 @@ export class ApiError extends Error {
 
 function getApiBaseUrl() {
   const baseUrl = process.env.NEXT_PUBLIC_API_URL?.replace(/\/+$/, "");
-  if (!baseUrl) {
-    throw new ApiError(0, "NEXT_PUBLIC_API_URL is not configured.");
+  if (baseUrl) return baseUrl;
+  if (process.env.NEXT_PUBLIC_USE_MOCK === "true") {
+    return "http://localhost:8000";
   }
-  return baseUrl;
+  throw new ApiError(0, "NEXT_PUBLIC_API_URL is not configured.");
 }
 
 function getErrorDetail(body: unknown): unknown {
@@ -64,7 +74,10 @@ function getErrorMessage(status: number, detail: unknown) {
   return `API request failed with status ${status}.`;
 }
 
-async function requestJson<Response>(path: string, init: RequestInit = {}): Promise<Response> {
+async function requestJsonWithHeaders<Response>(
+  path: string,
+  init: RequestInit = {},
+): Promise<{ data: Response; headers: Headers }> {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
   const headers = new Headers(init.headers);
@@ -86,7 +99,7 @@ async function requestJson<Response>(path: string, init: RequestInit = {}): Prom
       throw new ApiError(response.status, getErrorMessage(response.status, detail), detail);
     }
 
-    return body as Response;
+    return { data: body as Response, headers: response.headers };
   } catch (error) {
     if (error instanceof ApiError) {
       throw error;
@@ -98,6 +111,19 @@ async function requestJson<Response>(path: string, init: RequestInit = {}): Prom
   } finally {
     clearTimeout(timeout);
   }
+}
+
+async function requestJson<Response>(path: string, init: RequestInit = {}): Promise<Response> {
+  const response = await requestJsonWithHeaders<Response>(path, init);
+  return response.data;
+}
+
+function getDataSource(header: string | null): DataSource {
+  const value = header?.trim().toLowerCase();
+  if (value === "mock" || value === "real") {
+    return value;
+  }
+  return process.env.NEXT_PUBLIC_USE_MOCK === "true" ? "mock" : "real";
 }
 
 function postJson<Response>(path: string, request: unknown): Promise<Response> {
@@ -129,6 +155,19 @@ export function getTrack(id: TrackId): Promise<TrackResponse> {
 
 export function getAnalytics<Name extends AnalyticsName>(
   name: Name,
-): Promise<AnalyticsResponse<Name>> {
-  return requestJson<AnalyticsResponse<Name>>(`/analytics/${encodeURIComponent(name)}`);
+): Promise<AnalyticsResult<Name>> {
+  return requestJsonWithHeaders<unknown>(`/analytics/${encodeURIComponent(name)}`).then(
+    ({ data, headers }) => {
+      const schema = analyticsSchemas[name] as (typeof analyticsSchemas)[Name];
+      const parsed = schema.safeParse(data);
+      if (!parsed.success) {
+        throw new ApiError(502, `The ${name} analytics response has an unexpected shape.`, parsed.error);
+      }
+
+      return {
+        data: parsed.data as AnalyticsResponse<Name>,
+        source: getDataSource(headers.get("X-Data-Source")),
+      };
+    },
+  );
 }

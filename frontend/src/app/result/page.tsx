@@ -8,9 +8,9 @@ import { BreakdownBar } from "@/components/result/BreakdownBar";
 import { DelayGauge } from "@/components/result/DelayGauge";
 import { ExpectedDelay } from "@/components/result/ExpectedDelay";
 import { NextSteps } from "@/components/result/NextSteps";
-import { RouteMapPlaceholder } from "@/components/result/RouteMapPlaceholder";
+import { RouteMap } from "@/components/result/RouteMap";
 import { RouteSummary } from "@/components/result/RouteSummary";
-import { ShapPlaceholder } from "@/components/result/ShapPlaceholder";
+import { WhyThisScore } from "@/components/result/WhyThisScore";
 import { StatusBadge } from "@/components/result/StatusBadge";
 import { WeatherChips } from "@/components/result/WeatherChips";
 import { GlassCard } from "@/components/glass-card";
@@ -23,6 +23,10 @@ export default function ResultPage() {
   useEffect(() => {
     if (isLoaded && !assessment) router.replace("/");
   }, [assessment, isLoaded, router]);
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, []);
 
   if (!isLoaded || !assessment) {
     return (
@@ -70,8 +74,8 @@ export default function ResultPage() {
       </section>
 
       <div className="grid gap-5 lg:grid-cols-2">
-        <RouteMapPlaceholder route={response.route} />
-        <ShapPlaceholder factors={response.shap_top5} />
+        <RouteMap assessment={assessment} />
+        <WhyThisScore factors={response.shap_top5} />
       </div>
 
       <div className="flex flex-col gap-4 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">

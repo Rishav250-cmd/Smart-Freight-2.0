@@ -117,7 +117,7 @@ def effects(f, y, pe, groups):
 def main():
     ml_dir = Path(__file__).resolve().parent
     ap = argparse.ArgumentParser(); ap.add_argument("--data", default=str(ml_dir.parents[2] / "data" / "DataCoSupplyChainDataset.csv"))
-    ap.add_argument("--out", default="models"); ap.add_argument("--analytics", default="analytics")
+    ap.add_argument("--out", default=str(ml_dir / "models")); ap.add_argument("--analytics", default=str(ml_dir / "analytics"))
     ap.add_argument("--jobs", type=int, default=os.cpu_count() or 1); ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--skip-select", action="store_true"); a = ap.parse_args(); t0 = time.time()
     out, an = Path(a.out), Path(a.analytics); out.mkdir(exist_ok=True, parents=True); an.mkdir(exist_ok=True, parents=True)
