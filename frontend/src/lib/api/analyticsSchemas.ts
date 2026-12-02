@@ -77,7 +77,16 @@ const calibrationSchema = z
     bin_fraction_positive: z.array(z.number()),
     brier: z.number(),
   })
-  .strict();
+  .strict()
+  .superRefine((data, context) => {
+    if (data.bin_mean_predicted.length !== data.bin_fraction_positive.length) {
+      context.addIssue({
+        code: "custom",
+        message: "Calibration arrays must have one observed rate per predicted probability.",
+        path: ["bin_fraction_positive"],
+      });
+    }
+  });
 
 export const analyticsSchemas = {
   threshold: thresholdSchema,
