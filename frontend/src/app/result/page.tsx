@@ -8,7 +8,7 @@ import { BreakdownBar } from "@/components/result/BreakdownBar";
 import { DelayGauge } from "@/components/result/DelayGauge";
 import { ExpectedDelay } from "@/components/result/ExpectedDelay";
 import { NextSteps } from "@/components/result/NextSteps";
-import { RouteMapPlaceholder } from "@/components/result/RouteMapPlaceholder";
+import { RouteMap } from "@/components/result/RouteMap";
 import { RouteSummary } from "@/components/result/RouteSummary";
 import { WhyThisScore } from "@/components/result/WhyThisScore";
 import { StatusBadge } from "@/components/result/StatusBadge";
@@ -70,7 +70,7 @@ export default function ResultPage() {
       </section>
 
       <div className="grid gap-5 lg:grid-cols-2">
-        <RouteMapPlaceholder route={response.route} />
+        <RouteMap assessment={assessment} />
         <WhyThisScore factors={response.shap_top5} />
       </div>
 
