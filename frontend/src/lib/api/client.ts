@@ -50,10 +50,11 @@ export class ApiError extends Error {
 
 function getApiBaseUrl() {
   const baseUrl = process.env.NEXT_PUBLIC_API_URL?.replace(/\/+$/, "");
-  if (!baseUrl) {
-    throw new ApiError(0, "NEXT_PUBLIC_API_URL is not configured.");
+  if (baseUrl) return baseUrl;
+  if (process.env.NEXT_PUBLIC_USE_MOCK === "true") {
+    return "http://localhost:8000";
   }
-  return baseUrl;
+  throw new ApiError(0, "NEXT_PUBLIC_API_URL is not configured.");
 }
 
 function getErrorDetail(body: unknown): unknown {

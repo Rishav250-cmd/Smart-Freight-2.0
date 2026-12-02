@@ -24,6 +24,10 @@ export default function ResultPage() {
     if (isLoaded && !assessment) router.replace("/");
   }, [assessment, isLoaded, router]);
 
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, []);
+
   if (!isLoaded || !assessment) {
     return (
       <div className="grid min-h-96 flex-1 place-items-center px-6 text-sm text-muted-foreground" role="status">
