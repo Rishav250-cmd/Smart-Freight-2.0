@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 
 import { ChartCard } from "@/components/charts/chart-card";
+import { ImpactTab } from "@/components/charts/impact-tab";
 import { InfoNote } from "@/components/charts/info-note";
 import { ThresholdTab } from "@/components/charts/threshold-tab";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -102,6 +103,8 @@ export default function AnalyticsPage() {
           <TabsContent className="mt-5" key={tab.id} value={tab.id}>
             {tab.id === "threshold" ? (
               <ThresholdTab />
+            ) : tab.id === "impact" ? (
+              <ImpactTab />
             ) : (
               <ChartCard
                 emptySlot={<p>This chart is being prepared. Its data will follow the published API contract.</p>}
