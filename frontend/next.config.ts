@@ -1,3 +1,4 @@
+import path from "node:path";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
@@ -12,6 +13,13 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
+  },
+  webpack(config) {
+    config.resolve.alias = {
+      ...config.resolve.alias,
+      "msw/browser$": path.resolve(process.cwd(), "node_modules/msw/lib/browser/index.js"),
+    };
+    return config;
   },
 };
 
