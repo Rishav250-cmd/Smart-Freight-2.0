@@ -2,8 +2,8 @@
 
 import { useCallback, useEffect, useState } from "react";
 
-import { ChartCard } from "@/components/charts/chart-card";
 import { CalibrationTab } from "@/components/charts/calibration-tab";
+import { FeatureImportanceTab } from "@/components/charts/feature-importance-tab";
 import { ImpactTab } from "@/components/charts/impact-tab";
 import { InfoNote } from "@/components/charts/info-note";
 import { ThresholdTab } from "@/components/charts/threshold-tab";
@@ -109,12 +109,7 @@ export default function AnalyticsPage() {
             ) : tab.id === "calibration" ? (
               <CalibrationTab />
             ) : (
-              <ChartCard
-                emptySlot={<p>This chart is being prepared. Its data will follow the published API contract.</p>}
-                state="empty"
-                subtitle={tab.description}
-                title={tab.title}
-              />
+              <FeatureImportanceTab />
             )}
           </TabsContent>
         ))}

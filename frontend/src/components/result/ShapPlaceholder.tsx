@@ -1,5 +1,6 @@
 import { GlassCard } from "@/components/glass-card";
 import type { AssessResponse } from "@/lib/api/client";
+import { getFeatureLabel } from "@/lib/featureLabels";
 import { formatPercent } from "@/lib/format";
 
 export function ShapPlaceholder({ factors }: { factors: AssessResponse["shap_top5"] }) {
@@ -11,7 +12,7 @@ export function ShapPlaceholder({ factors }: { factors: AssessResponse["shap_top
         <ul className="mt-5 space-y-3">
           {factors.map((factor, index) => (
             <li key={`${factor.feature}-${index}`} className="flex items-center justify-between gap-4 text-sm">
-              <span className="text-slate-200">{factor.feature}</span>
+              <span className="text-slate-200">{getFeatureLabel(factor.feature)}</span>
               <span className="shrink-0 text-muted-foreground tabular-nums">
                 {formatPercent(factor.impact)}
               </span>
