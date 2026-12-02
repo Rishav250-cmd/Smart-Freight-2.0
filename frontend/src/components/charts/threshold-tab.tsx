@@ -161,12 +161,9 @@ export function ThresholdTab() {
               disabled={view.sliderDisabled}
               max={view.sliderMax}
               min={view.sliderMin}
-              onValueChange={(value) => {
-                const nextView = getThresholdView(result.data, value);
-                if (nextView) setRequestedThreshold(nextView.selected.threshold);
-              }}
+              onValueChange={setRequestedThreshold}
               step={view.sliderStep}
-              value={threshold}
+              value={requestedThreshold}
             />
             <div className="mt-2 flex justify-between text-[11px] text-muted-foreground">
               <span>{formatPercent(view.min)}</span>

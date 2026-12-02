@@ -5,6 +5,9 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  experimental: {
+    instantInsights: { validationLevel: "manual-warning" },
+  },
   reactCompiler: true,
   turbopack: {
     rules: {
