@@ -81,7 +81,7 @@
   },
   "max_total_multiplier": 4.0,
   "status_thresholds": {
-    "caution": 0.15000000000000002,
+    "caution": 0.16,
     "critical": 0.33
   }
 }
