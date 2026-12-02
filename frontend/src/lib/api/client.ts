@@ -25,7 +25,10 @@ type JsonResponse<Operation> = Operation extends {
   : never;
 
 export type AnalyticsName = RouteName<AnalyticsRoute>;
-export type AnalyticsResponse<Name extends AnalyticsName> = JsonResponse<AnalyticsOperation<Name>>;
+type ContractAnalyticsResponse<Name extends AnalyticsName> = JsonResponse<AnalyticsOperation<Name>>;
+export type AnalyticsResponse<Name extends AnalyticsName> = Name extends "impact"
+  ? Omit<ContractAnalyticsResponse<Name>, "is_simulation"> & { is_simulation?: boolean }
+  : ContractAnalyticsResponse<Name>;
 export type DataSource = "real" | "mock";
 export type AnalyticsResult<Name extends AnalyticsName> = {
   data: AnalyticsResponse<Name>;

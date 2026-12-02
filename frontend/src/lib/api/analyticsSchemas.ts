@@ -46,7 +46,7 @@ const impactSchema = z
     breaches_before: z.number().int(),
     breaches_after: z.number().int(),
     saved: z.number(),
-    is_simulation: z.literal(true),
+    is_simulation: z.boolean().optional(),
   })
   .strict();
 
