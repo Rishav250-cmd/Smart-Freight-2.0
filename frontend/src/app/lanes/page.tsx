@@ -4,7 +4,8 @@ import { useState } from "react";
 
 import { ChartCard } from "@/components/charts/chart-card";
 import { DataSourceBadge } from "@/components/charts/data-source-badge";
-import { GlassCard } from "@/components/glass-card";
+import { useAssessment } from "@/components/assessment-provider";
+import { RouteMap } from "@/components/result/RouteMap";
 import { Button } from "@/components/ui/button";
 import { useAnalytics } from "@/lib/api/hooks";
 import {
@@ -25,6 +26,7 @@ const metricOptions: { value: LaneMetric; label: string }[] = [
 
 export default function LanesPage() {
   const analytics = useAnalytics("lanes");
+  const { assessment } = useAssessment();
   const [metric, setMetric] = useState<LaneMetric>("late_rate");
 
   const rows = analytics.data?.data ?? [];
@@ -145,15 +147,7 @@ export default function LanesPage() {
         </div>
       </ChartCard>
 
-      <GlassCard className="p-5 sm:p-6">
-        <div className="space-y-1">
-          <h2 className="text-base font-semibold text-foreground sm:text-lg">Latest assessment on the map</h2>
-          <p className="text-sm leading-6 text-muted-foreground">The route map will appear here in Step 8.</p>
-        </div>
-        <div className="mt-5 flex min-h-52 items-center justify-center rounded-xl border border-dashed border-white/15 bg-slate-950/20 px-5 text-center text-sm text-muted-foreground" role="status">
-          Map placeholder · Complete a shipment assessment to see its route here.
-        </div>
-      </GlassCard>
+      <RouteMap assessment={assessment} title="Latest assessment on the map" />
     </section>
   );
 }
