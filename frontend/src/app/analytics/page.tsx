@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 
 import { ChartCard } from "@/components/charts/chart-card";
 import { InfoNote } from "@/components/charts/info-note";
+import { ThresholdTab } from "@/components/charts/threshold-tab";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 const analyticsTabs = [
@@ -99,18 +100,22 @@ export default function AnalyticsPage() {
 
         {analyticsTabs.map((tab) => (
           <TabsContent className="mt-5" key={tab.id} value={tab.id}>
-            <ChartCard
-              emptySlot={<p>This chart is being prepared. Its data will follow the published API contract.</p>}
-              state="empty"
-              subtitle={tab.description}
-              title={tab.title}
-            />
+            {tab.id === "threshold" ? (
+              <ThresholdTab />
+            ) : (
+              <ChartCard
+                emptySlot={<p>This chart is being prepared. Its data will follow the published API contract.</p>}
+                state="empty"
+                subtitle={tab.description}
+                title={tab.title}
+              />
+            )}
           </TabsContent>
         ))}
       </Tabs>
 
       <InfoNote>
-        Analytics examples and estimates may be simulated. The chart cards will identify their source when data is connected.
+        Analytics examples and estimates may be simulated. Chart cards identify sample data and live sources when available.
       </InfoNote>
     </section>
   );
