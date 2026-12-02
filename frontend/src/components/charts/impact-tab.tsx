@@ -14,6 +14,7 @@ import {
 } from "recharts";
 
 import { ChartCard } from "@/components/charts/chart-card";
+import { DataSourceBadge } from "@/components/charts/data-source-badge";
 import { InfoNote } from "@/components/charts/info-note";
 import { Badge } from "@/components/ui/badge";
 import { GlassCard } from "@/components/glass-card";
@@ -65,6 +66,12 @@ export function ImpactTab() {
   }
 
   const data = analytics.data.data;
+  const badge = (
+    <div className="flex items-center gap-2">
+      <SimulationBadge />
+      <DataSourceBadge source={analytics.data.source} />
+    </div>
+  );
   const penaltyInput = penaltyDraft === null ? String(data.assumed_penalty_per_breach) : penaltyDraft;
   const parsedPenalty = penaltyInput.trim() === "" ? null : Number(penaltyInput);
   const validPenalty =
@@ -75,7 +82,7 @@ export function ImpactTab() {
 
   return (
     <div className="space-y-5">
-      <ChartCard badge={<SimulationBadge />} subtitle={cardSubtitle} title={cardTitle}>
+      <ChartCard badge={badge} subtitle={cardSubtitle} title={cardTitle}>
         <div className="h-72 w-full sm:h-80" role="img" aria-label="SLA breaches before and after the simulated intervention">
           <ResponsiveContainer height="100%" width="100%">
             <BarChart
