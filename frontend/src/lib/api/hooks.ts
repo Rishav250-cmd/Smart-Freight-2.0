@@ -9,6 +9,7 @@ import {
   recommend,
   whatif,
   type AnalyticsName,
+  type AnalyticsResult,
 } from "@/lib/api/client";
 
 export function useAssess() {
@@ -31,7 +32,7 @@ export function useHistory() {
 }
 
 export function useAnalytics<Name extends AnalyticsName>(name: Name, enabled = true) {
-  return useQuery({
+  return useQuery<AnalyticsResult<Name>, Error>({
     queryKey: ["analytics", name],
     queryFn: () => getAnalytics(name),
     enabled,
