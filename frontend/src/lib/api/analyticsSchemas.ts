@@ -15,7 +15,30 @@ const thresholdSchema = z
       })
       .strict(),
   })
-  .strict();
+  .strict()
+  .superRefine((data, context) => {
+    const metricLength = data.thresholds.length;
+    for (const key of ["precision", "recall", "f1", "flagged"] as const) {
+      if (data[key].length !== metricLength) {
+        context.addIssue({
+          code: "custom",
+          message: `${key} must have one value per threshold.`,
+          path: [key],
+        });
+      }
+    }
+
+    const histogramLength = data.score_histogram.bins.length;
+    for (const key of ["late", "on_time"] as const) {
+      if (data.score_histogram[key].length !== histogramLength) {
+        context.addIssue({
+          code: "custom",
+          message: `score_histogram.${key} must have one count per bin.`,
+          path: ["score_histogram", key],
+        });
+      }
+    }
+  });
 
 const impactSchema = z
   .object({
