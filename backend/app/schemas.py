@@ -56,6 +56,9 @@ class WeatherPoint(APIModel):
     time: datetime
     severity: float = Field(ge=0, le=1)
     summary: str
+    weather_code: int | None = None
+    precipitation_mm: float | None = None
+    wind_gusts_kmh: float | None = None
 
 
 class Breakdown(APIModel):

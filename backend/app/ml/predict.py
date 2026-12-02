@@ -8,9 +8,9 @@ import numpy as np, pandas as pd, shap, xgboost as xgb
 from . import features as FE
 from .dataco import LeadTime
 
-cl = lambda p, lo=1e-5, hi=1 - 1e-5: np.clip(p, lo, hi)
 ODDS = lambda p: cl(p) / (1 - cl(p))
 PROB = lambda o: o / (1 + o)
+cl = lambda p, lo=1e-5, hi=1 - 1e-5: np.clip(p, lo, hi)
 
 
 class Engine:
@@ -52,9 +52,13 @@ class Engine:
     def weather_multiplier(self, points):
         w = self.cfg["weather"]; mult = w["class_odds_multiplier"]; logs, classes = [], []
         for p in points or []:
-            c = w["wmo_to_class"].get(str(int(p.get("weather_code", 0))), "clear")
-            if c in ("rain", "drizzle") and p.get("precipitation_mm", 0) >= w["rain_heavy_mm_per_h"]: c = "storm"
-            if p.get("wind_gusts_kmh", 0) >= w["gust_storm_kmh"]: c = "storm"
+            weather_code = p.get("weather_code")
+            code = int(weather_code) if weather_code is not None else 0
+            c = w["wmo_to_class"].get(str(code), "clear")
+            precipitation_mm = p.get("precipitation_mm") or 0
+            wind_gusts_kmh = p.get("wind_gusts_kmh") or 0
+            if c in ("rain", "drizzle") and precipitation_mm >= w["rain_heavy_mm_per_h"]: c = "storm"
+            if wind_gusts_kmh >= w["gust_storm_kmh"]: c = "storm"
             classes.append(c); logs.append(np.log(mult[c]))
         if not logs: return 1.0, []
         a = w["route_aggregation"]; agg = a["worst_point_weight"] * max(logs) + a["mean_weight"] * np.mean(logs)
@@ -79,6 +83,7 @@ class Engine:
 
     # ---------- public API ----------
     def assess(self, rec, weather_points=None, traffic=None, news=None, scheduled_days=None, with_shap=True, product=None) -> dict:
+        """product: {department, category, product} -> DataCo-learned odds multiplier (1.0 unless statistically significant)."""
         X = self.X(rec); deadline = float(scheduled_days) * 24 if scheduled_days is not None else float(FE.sla_hours([rec["Shipment_Mode"]])[0])
         default_deadline = deadline == float(FE.sla_hours([rec["Shipment_Mode"]])[0])
         p0 = float(self.p_base(X)[0]) if default_deadline else float(self.p_late(X, deadline)[0])
@@ -123,10 +128,6 @@ class Engine:
         b = self.schema["cost_model_intercept_dist_weight"][mode]; return float(b[0] + b[1] * km + b[2] * kg)
 
     def lead_time(self, rec, product=None, scheduled_days=None) -> dict:
-        """DataCo lead-time distribution and on-time schedule recommendations."""
-        return self.lt.estimate(
-            rec["Shipment_Mode"],
-            scheduled_days=scheduled_days,
-            order_time=rec.get("order_time") or rec.get("departure_time"),
-            **(product or {}),
-        )
+        """DataCo layer: real-delivery-day distribution, P(late) for ANY scheduled days, noon cutoff, days needed for a 90/95% on-time target.
+        Mode map: Surface->Standard Class, Air->First Class (or pass a DataCo mode name directly, e.g. 'Same Day')."""
+        return self.lt.estimate(rec["Shipment_Mode"], scheduled_days=scheduled_days, order_time=rec.get("order_time") or rec.get("departure_time"), **(product or {}))
