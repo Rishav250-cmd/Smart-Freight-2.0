@@ -10,7 +10,7 @@ import { ExpectedDelay } from "@/components/result/ExpectedDelay";
 import { NextSteps } from "@/components/result/NextSteps";
 import { RouteMapPlaceholder } from "@/components/result/RouteMapPlaceholder";
 import { RouteSummary } from "@/components/result/RouteSummary";
-import { ShapPlaceholder } from "@/components/result/ShapPlaceholder";
+import { WhyThisScore } from "@/components/result/WhyThisScore";
 import { StatusBadge } from "@/components/result/StatusBadge";
 import { WeatherChips } from "@/components/result/WeatherChips";
 import { GlassCard } from "@/components/glass-card";
@@ -71,7 +71,7 @@ export default function ResultPage() {
 
       <div className="grid gap-5 lg:grid-cols-2">
         <RouteMapPlaceholder route={response.route} />
-        <ShapPlaceholder factors={response.shap_top5} />
+        <WhyThisScore factors={response.shap_top5} />
       </div>
 
       <div className="flex flex-col gap-4 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
