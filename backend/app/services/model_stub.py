@@ -1,29 +1,44 @@
-"""STUB for the Day 2 XGBoost delay probability model."""
+"""Saksham ML engine adapter for FastAPI assessments."""
 
+from functools import lru_cache
+from pathlib import Path
+
+from app.ml.predict import Engine
 from app.schemas import AssessRequest
 
-_BASE_DELAY_PCT = 25.0
-_MODE_RISK_POINTS = {
-    "Standard Class": 0.0,
-    "Second Class": 4.0,
-    "First Class": 10.0,
-    "Same Day": 15.0,
+_MODE_MAP = {
+    "Standard Class": "Surface",
+    "Second Class": "Surface",
+    "First Class": "Air",
+    "Same Day": "Air",
 }
 
 
-def predict_base_delay_pct_stub(request: AssessRequest) -> float:
-    """Return deterministic placeholder risk; replace with XGBoost on Day 2.
+@lru_cache(maxsize=1)
+def get_ml_engine() -> Engine:
+    model_dir = Path(__file__).resolve().parents[1] / "ml" / "models"
+    return Engine(str(model_dir))
 
-    The result is a probability expressed in percentage points. This simple
-    STUB makes faster shipping modes, tighter schedules, and larger quantities
-    riskier until the trained model is connected.
-    """
-    schedule_points = max(-10.0, min(20.0, (3 - request.scheduled_days) * 5.0))
-    quantity_points = min(max(request.quantity - 1, 0) * 0.25, 10.0)
-    base_delay_pct = (
-        _BASE_DELAY_PCT
-        + _MODE_RISK_POINTS[request.shipping_mode]
-        + schedule_points
-        + quantity_points
+
+def predict_assessment(
+    request: AssessRequest,
+    distance_km: float,
+    weather_points: list[dict],
+    traffic_ratio: float,
+) -> dict:
+    """Map the public API contract to the trained India model."""
+    record = {
+        "Shipment_Mode": _MODE_MAP[request.shipping_mode],
+        "Distance_km": distance_km,
+        "departure_time": request.departure_time.isoformat(),
+        "Weight_kg": None,
+    }
+    return get_ml_engine().assess(
+        record,
+        weather_points=weather_points,
+        traffic={"ratio": traffic_ratio},
+        news={"severity": "none"},
+        scheduled_days=request.scheduled_days,
+        with_shap=True,
+        product={"department": request.department},
     )
-    return max(5.0, min(base_delay_pct, 95.0))

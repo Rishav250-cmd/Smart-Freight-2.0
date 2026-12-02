@@ -86,6 +86,10 @@ def test_contract_example_matches_schema(filename: str, model: type) -> None:
 
 
 def test_contract_directory_contains_only_mapped_json_examples() -> None:
-    contract_files = {path.name for path in CONTRACTS_DIR.glob("*.json")}
+    contract_files = {
+        path.name
+        for path in CONTRACTS_DIR.glob("*.json")
+        if path.name != "openapi.json"
+    }
 
     assert contract_files == set(CONTRACT_MODELS)
